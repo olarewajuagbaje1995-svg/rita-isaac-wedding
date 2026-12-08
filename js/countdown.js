@@ -1,118 +1,145 @@
 /**
  * countdown.js — RITA & ISAAC — THE ART OF FOREVER
  * Timezone-aware countdown to Saturday, 23 January 2027, 1:00 PM Africa/Lagos.
- * Uses an explicit target timestamp (Lagos = UTC+1 year-round, no DST) so the
- * countdown never shifts with the visitor's device timezone.
+ *
+ * Uses WEDDING_CONFIG from wedding-data.js as the single source of truth:
+ *   startUTC: 2027-01-23 12:00 UTC (= 13:00 Lagos, UTC+1, no DST)
+ *   endUTC:   2027-01-23 23:00 UTC (end-of-day boundary for the after-wedding message;
+ *             NOT an advertised reception time)
+ *
+ * Africa/Lagos observes WAT = UTC+1 year-round with no DST, so the target
+ * instant never shifts with the visitor's device timezone.
  */
 
-import { weddingStartUTC } from "./wedding-data.js";
-
-/* ------------------------------------------------------------------ */
-/*  Target timestamp — derived from wedding-data.js (single source)   */
-/* ------------------------------------------------------------------ */
-// 2027-01-23 at 13:00 Africa/Lagos (= 12:00 UTC). Africa/Lagos observes
-// WAT = UTC+1 year-round (no DST), so the timestamp is stable regardless
-// of the visitor's device timezone. Derived from wedding-data.js so the
-// countdown always stays in sync with the configured wedding date/time.
-const TARGET_TIMESTAMP = weddingStartUTC.getTime();
+import { WEDDING_CONFIG } from "./wedding-data.js";
 
 /* ------------------------------------------------------------------ */
 /*  Selectors                                                         */
 /* ------------------------------------------------------------------ */
-const units = {
-  days: document.getElementById("cd-days"),
-  hours: document.getElementById("cd-hours"),
-  minutes: document.getElementById("cd-minutes"),
-  seconds: document.getElementById("cd-seconds")
+const countdownElements = {
+  days: document.getElementById("countdown-days"),
+  hours: document.getElementById("countdown-hours"),
+  minutes: document.getElementById("countdown-minutes"),
+  seconds: document.getElementById("countdown-seconds"),
+  message: document.getElementById("countdown-message")
 };
-const countdownActive = document.getElementById("countdownActive");
-const countdownDone = document.getElementById("countdownDone");
 
 let intervalId = null;
-let lastValues = { days: 0, hours: 0, minutes: 0, seconds: 0 };
+let initialized = false;
 
 /* ------------------------------------------------------------------ */
 /*  Formatting                                                        */
 /* ------------------------------------------------------------------ */
-function pad(n) {
+function pad2(n) {
   return String(Math.max(0, n)).padStart(2, "0");
 }
 
+function pad3(n) {
+  return String(Math.max(0, n)).padStart(3, "0");
+}
+
 /* ------------------------------------------------------------------ */
-/*  Render                                                            */
+/*  Set a single countdown value, restarting its transition           */
 /* ------------------------------------------------------------------ */
-function render(days, hours, minutes, seconds) {
-  const next = { days, hours, minutes, seconds };
-  const changed = {};
+function setCountdownValue(element, value) {
+  if (!element) return;
 
-  Object.keys(next).forEach((key) => {
-    if (next[key] !== lastValues[key]) {
-      changed[key] = true;
-      lastValues[key] = next[key];
-    }
-  });
+  const nextValue = String(value);
 
-  if (units.days) units.days.textContent = pad(days);
-  if (units.hours) units.hours.textContent = pad(hours);
-  if (units.minutes) units.minutes.textContent = pad(minutes);
-  if (units.seconds) units.seconds.textContent = pad(seconds);
+  if (element.textContent === nextValue) return;
 
-  // Animate changed numbers subtly
-  Object.keys(changed).forEach((key) => {
-    const el = units[key];
-    if (el) el.classList.remove("number-flip");
-    requestAnimationFrame(() => {
-      if (el) el.classList.add("number-flip");
-    });
-  });
+  element.textContent = nextValue;
+
+  // Restart the visual transition without changing the value.
+  element.classList.remove("number-changed");
+  void element.offsetWidth; // force reflow
+  element.classList.add("number-changed");
 }
 
 /* ------------------------------------------------------------------ */
 /*  Core calculation                                                  */
 /* ------------------------------------------------------------------ */
-function update() {
+function updateWeddingCountdown() {
   const now = Date.now();
-  const diffMs = TARGET_TIMESTAMP - now;
+  const difference = WEDDING_CONFIG.startUTC - now;
 
-  if (diffMs <= 0) {
-    render(0, 0, 0, 0);
-    finishCountdown();
+  // Wedding has started or passed.
+  if (difference <= 0) {
+    [countdownElements.days, countdownElements.hours, countdownElements.minutes, countdownElements.seconds].forEach((element) => {
+      if (element) element.textContent = "00";
+    });
+
+    if (now <= WEDDING_CONFIG.endUTC) {
+      if (countdownElements.message) {
+        countdownElements.message.textContent = "Today is the day. Let the celebration begin!";
+      }
+    } else {
+      if (countdownElements.message) {
+        countdownElements.message.textContent = "Thank you for celebrating Rita and Isaac's special day.";
+      }
+    }
+
+    if (intervalId) {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
     return;
   }
 
-  const totalSeconds = Math.floor(diffMs / 1000);
+  const totalSeconds = Math.floor(difference / 1000);
+
   const days = Math.floor(totalSeconds / 86400);
   const hours = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
 
-  render(days, hours, minutes, seconds);
-}
+  setCountdownValue(countdownElements.days, pad3(days));
+  setCountdownValue(countdownElements.hours, pad2(hours));
+  setCountdownValue(countdownElements.minutes, pad2(minutes));
+  setCountdownValue(countdownElements.seconds, pad2(seconds));
 
-function finishCountdown() {
-  if (countdownActive) countdownActive.style.display = "none";
-  if (countdownDone) countdownDone.style.display = "block";
-  if (intervalId) {
-    clearInterval(intervalId);
-    intervalId = null;
+  if (countdownElements.message) {
+    countdownElements.message.textContent = "Every moment brings us closer to forever.";
   }
 }
 
 /* ------------------------------------------------------------------ */
 /*  Init                                                              */
 /* ------------------------------------------------------------------ */
-function initCountdown() {
-  // Only run if all countdown elements exist on the page
-  const allPresent = Object.values(units).every(Boolean) && countdownActive && countdownDone;
+function initializeCountdown() {
+  // Only run once, and only if all countdown elements exist.
+  if (initialized) return;
+  const allPresent = Object.values(countdownElements)
+    .slice(0, 4)
+    .every(Boolean);
   if (!allPresent) return;
 
-  update();
-  intervalId = setInterval(update, 1000);
+  initialized = true;
+
+  updateWeddingCountdown();
+
+  intervalId = window.setInterval(updateWeddingCountdown, 1000);
+
+  // When the page returns from a background tab, refresh immediately so
+  // the displayed value is correct without waiting for the next tick.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      updateWeddingCountdown();
+    }
+  });
 }
 
-initCountdown();
+// Run after the DOM is ready.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeCountdown);
+} else {
+  initializeCountdown();
+}
 
-/* Clean up interval on page unload */
+/* Clean up the interval on page unload so no duplicate interval lingers. */
 window.addEventListener("beforeunload", () => {
-  if (intervalId) clearInterval(intervalId);
+  if (intervalId) {
+    clearInterval(intervalId);
+    intervalId = null;
+  }
 });

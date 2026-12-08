@@ -1,12 +1,24 @@
 /**
  * main.js — RITA & ISAAC — THE ART OF FOREVER
- * Opening envelope sequence + global interactions (nav, scroll, music, back-to-top)
+ * Cinematic opening envelope sequence + global interactions (nav, scroll, music, back-to-top).
+ *
+ * Opening sequence (triggered by clicking the envelope, the wax seal, or "Open your invitation"):
+ *   1. Seal gently scales and fades.
+ *   2. Envelope flap rotates open.
+ *   3. Invitation card rises out of the envelope.
+ *   4. Card pauses briefly.
+ *   5. Main website fades into view.
+ *   6. Intro is removed from the DOM (no invisible overlay left behind).
+ *
+ * A "Skip intro" button is always visible. prefers-reduced-motion opens immediately.
+ * The sequence can only run once (repeated clicks are ignored).
  */
 
+import { initScrollAnimations } from "./animations.js";
+import { weddingData } from "./wedding-data.js";
 import {
   ensureAudio,
   isAvailable,
-  isPlaying,
   play as audioPlay,
   pause as audioPause,
   toggle as audioToggle,
@@ -18,9 +30,11 @@ import {
 /*  Selectors                                                         */
 /* ------------------------------------------------------------------ */
 const opening = document.getElementById("opening");
+const openingCover = document.getElementById("openingCover");
 const btnOpen = document.getElementById("btnOpen");
 const skipIntro = document.getElementById("skipIntro");
 const waxSeal = document.getElementById("waxSeal");
+const envelope = document.getElementById("envelope");
 const envelopeFlap = document.getElementById("envelopeFlap");
 const envelopeBase = document.getElementById("envelopeBase");
 const invitationCard = document.getElementById("invitationCard");
@@ -38,7 +52,14 @@ const musicLabel = document.getElementById("musicLabel");
 const musicControl = document.getElementById("musicControl");
 
 /* ------------------------------------------------------------------ */
-/*  Opening sequence                                                  */
+/*  Opening sequence state                                            */
+/* ------------------------------------------------------------------ */
+let openingCompleted = false; // guards against repeated triggers
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ------------------------------------------------------------------ */
+/*  Envelope open helpers                                             */
 /* ------------------------------------------------------------------ */
 function sealGlowOn() {
   waxSeal.classList.add("glowing");
@@ -48,93 +69,201 @@ function sealGlowOff() {
   waxSeal.classList.remove("glowing");
 }
 
-function startOpeningSequence() {
-  btnOpen.disabled = true;
-  btnOpen.style.opacity = "0.6";
+function endOpening() {
+  // Fade the intro cover out, then remove it from the DOM so no
+  // invisible overlay remains under the website.
+  openingCover.classList.add("is-fading-out");
 
-  // 1. seal glows
-  sealGlowOn();
+  const finish = () => {
+    if (opening) opening.remove();
+    document.body.style.overflow = "";
+    openingCompleted = true;
+    initGlobalInteractions();
+  };
 
-  // 2. seal fades / moves away (~400ms)
-  setTimeout(() => {
-    waxSeal.classList.add("fade-out");
-  }, 400);
-
-  // 3. envelope flap opens (~900ms)
-  setTimeout(() => {
-    envelopeFlap.classList.add("opening");
-  }, 900);
-
-  // 4. card rises (~900ms, overlaps flap)
-  setTimeout(() => {
-    invitationCard.classList.add("rising");
-    envelopeBase.classList.add("base-settle");
-  }, 900);
-
-  // 5. transition to hero (~800ms after card rises)
-  setTimeout(() => {
-    finishOpening();
-  }, 1900);
+  // Wait for the fade transition, with a safe fallback timeout.
+  const fallback = setTimeout(finish, 1000);
+  openingCover.addEventListener(
+    "transitionend",
+    () => {
+      clearTimeout(fallback);
+      finish();
+    },
+    { once: true }
+  );
 }
 
-function finishOpening() {
-  opening.style.opacity = "0";
-  opening.style.visibility = "hidden";
-  opening.style.transition = "opacity 800ms ease, visibility 800ms ease";
+function runOpeningSequence() {
+  if (openingCompleted) return;
+  openingCompleted = true;
 
+  btnOpen.disabled = true;
+
+  if (reducedMotion) {
+    // Immediate open — no long animation.
+    sealGlowOff();
+    endOpening();
+    return;
+  }
+
+  // 1. Seal glows briefly, then scales/fades away.
+  sealGlowOn();
   setTimeout(() => {
-    opening.remove();
-    document.body.style.overflow = "";
-    initGlobalInteractions();
-  }, 800);
+    sealGlowOff();
+    waxSeal.classList.add("is-fading");
+  }, 500);
+
+  // 2. Flap rotates open.
+  setTimeout(() => {
+    envelopeFlap.classList.add("is-opening");
+    envelopeBase.classList.add("is-settled");
+  }, 900);
+
+  // 3. Card rises (overlaps the flap opening).
+  setTimeout(() => {
+    invitationCard.classList.add("is-rising");
+  }, 900);
+
+  // 4. Card pauses, then the website fades in and the intro is removed.
+  setTimeout(() => {
+    endOpening();
+  }, 2200);
 }
 
 function skipOpening() {
-  opening.style.opacity = "0";
-  opening.style.visibility = "hidden";
-  setTimeout(() => {
-    opening.remove();
-    document.body.style.overflow = "";
-    initGlobalInteractions();
-  }, 400);
+  if (openingCompleted) return;
+  openingCompleted = true;
+  sealGlowOff();
+  endOpening();
 }
 
-if (btnOpen) {
-  btnOpen.addEventListener("click", (e) => {
+/* ------------------------------------------------------------------ */
+/*  Opening triggers                                                  */
+/* ------------------------------------------------------------------ */
+function bindOpeningTriggers() {
+  const triggerOpen = (e) => {
     e.preventDefault();
-    startOpeningSequence();
-  });
-}
+    runOpeningSequence();
+  };
 
-/* Replace no-js with js once the script runs so reveal content stays
-   visible even if JS fails to load entirely. */
-const htmlRoot = document.documentElement;
-if (htmlRoot.classList.contains("no-js")) {
-  htmlRoot.classList.replace("no-js", "js");
-} else {
-  htmlRoot.classList.add("js");
-}
-
-if (skipIntro) {
-  skipIntro.addEventListener("click", (e) => {
+  if (btnOpen) btnOpen.addEventListener("click", triggerOpen);
+  if (skipIntro) skipIntro.addEventListener("click", (e) => {
     e.preventDefault();
     skipOpening();
   });
+  if (envelope) envelope.addEventListener("click", triggerOpen);
+  if (waxSeal) waxSeal.addEventListener("click", triggerOpen);
+
+  // Keyboard access for the envelope.
+  if (envelope) {
+    envelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        runOpeningSequence();
+      }
+    });
+  }
 }
 
-/* Auto-start opening once DOM is ready */
+/* Auto-start the entrance appearance once the DOM is ready.
+   The envelope and its contents fade/scale in via the scroll-reveal
+   system (data-reveal). We also seal the glow on load.              */
 document.addEventListener("DOMContentLoaded", () => {
   document.body.style.overflow = "hidden";
   sealGlowOn();
+  bindOpeningTriggers();
 });
 
 /* ------------------------------------------------------------------ */
 /*  Global interactions                                               */
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/*  Our Story — render from wedding-data.js (Rita's real story)       */
+/* ------------------------------------------------------------------ */
+function initStory() {
+  const chaptersContainer = document.getElementById("storyChapters");
+  const qaContainer = document.getElementById("storyQa");
+
+  if (!chaptersContainer || !qaContainer) return;
+
+  const stages = (weddingData && weddingData.story && weddingData.story.stages) || [];
+
+  // Render story chapters (alternating photo/text).
+  stages.forEach((stage, index) => {
+    const chapter = document.createElement("article");
+    chapter.className = "story-chapter";
+    chapter.setAttribute("data-reveal", "up");
+
+    const hasImage = stage.image;
+
+    chapter.innerHTML = `
+      ${hasImage ? `<div class="chapter-image image-reveal" data-reveal="image"><img src="${stage.image}" alt="${stage.title}" loading="lazy" width="810" height="1080" /></div>` : ""}
+      <div class="chapter-text">
+        <div class="chapter-meta">
+          <span class="chapter-year">${stage.year}</span>
+        </div>
+        <h3>${stage.title}</h3>
+        <p>${stage.body}</p>
+      </div>
+      ${!hasImage ? `<div class="chapter-image image-reveal" data-reveal="image" style="visibility:hidden;height:0;"></div>` : ""}
+    `;
+
+    // Alternate visual order via CSS (nth-child). For the single-image
+    // stages without a photo, keep text-first on all viewports.
+    chaptersContainer.appendChild(chapter);
+  });
+
+  // Render Q&A expandable moments.
+  const qa = (weddingData && weddingData.story && weddingData.story.qa) || [];
+  qa.forEach((item) => {
+    // Hide incomplete answers entirely — never show unfinished fragments.
+    if (item.status === "awaiting" || item.answer === null) return;
+
+    const qaItem = document.createElement("div");
+    qaItem.className = "qa-item";
+
+    qaItem.innerHTML = `
+      <button class="qa-question" aria-expanded="false" aria-controls="qa-${qa.indexOf(item)}">
+        <span class="qa-q">${item.question}</span>
+        <span class="qa-toggle">&#9654;</span>
+      </button>
+      <div class="qa-answer" id="qa-${qa.indexOf(item)}">
+        <p>${item.answer}</p>
+        <span class="qa-source">Supplied by Rita</span>
+      </div>
+    `;
+
+    const btn = qaItem.querySelector(".qa-question");
+    const answer = qaItem.querySelector(".qa-answer");
+
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!expanded));
+      if (!expanded) {
+        answer.classList.add("open");
+        btn.querySelector(".qa-toggle").textContent = "&#9660;";
+      } else {
+        answer.classList.remove("open");
+        btn.querySelector(".qa-toggle").textContent = "&#9654;";
+      }
+    });
+
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+
+    qaContainer.appendChild(qaItem);
+  });
+}
+
 async function initGlobalInteractions() {
   initSmoothScroll();
   initNav();
-  initScrollReveals();
+  initStory();
+  initScrollAnimations(); // scroll reveals, stagger, image reveals, parallax
   initScrollProgress();
   initBackToTop();
   await initMusic();
@@ -164,7 +293,7 @@ function initNav() {
   if (navMenuBtn && navMobile) {
     navMenuBtn.addEventListener("click", () => {
       const isOpen = navMobile.classList.toggle("open");
-      navMenuBtn.setAttribute("aria-expanded", isOpen);
+      navMenuBtn.setAttribute("aria-expanded", String(isOpen));
     });
   }
 
@@ -196,23 +325,6 @@ function initNav() {
 function closeMobileMenu() {
   if (navMobile) navMobile.classList.remove("open");
   if (navMenuBtn) navMenuBtn.setAttribute("aria-expanded", "false");
-}
-
-/* Scroll-triggered reveals */
-function initScrollReveals() {
-  const reveals = document.querySelectorAll(".reveal");
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  reveals.forEach((r) => revealObserver.observe(r));
 }
 
 /* Scroll progress bar */
@@ -249,7 +361,7 @@ async function initMusic() {
   const avail = isAvailable();
 
   if (!avail) {
-    // No soundtrack supplied — keep the control completely hidden (Phase 12).
+    // No soundtrack supplied — keep the control completely hidden.
     return;
   }
 
@@ -263,10 +375,11 @@ async function initMusic() {
     e.preventDefault();
     e.stopPropagation();
     audioToggle();
-    musicPlaying = isPlaying();
     audioSyncUI();
   });
 }
+
+let musicPlaying = false;
 
 function audioSyncUI() {
   musicPlaying = isPlaying();

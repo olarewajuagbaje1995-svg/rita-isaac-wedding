@@ -1,33 +1,27 @@
 /* ==========================================================================
    RITA & ISAAC — THE ART OF FOREVER
-   Design system variables
+   Design system variables — luxury editorial palette
    ========================================================================== */
 
-/* Brand colour system */
+/* Brand colour system (spec palette) */
 :root {
-  --plum: #321624;
-  --plum-dark: #211019;
-  --plum-light: #4A293B;
-
+  --deep-plum: #321624;
+  --dark-plum: #211019;
   --burgundy: #681E35;
-  --burgundy-light: #873D55;
-
   --dusty-rose: #B76E79;
   --rose-light: #E9C9D0;
-  --rose-pale: #F4E3E4;
+  --champagne-gold: #D6B77A;
+  --warm-ivory: #FFF8F0;
 
-  --champagne: #D6B77A;
-
-  --ivory: #FFF8F0;
   --white: #FFFFFF;
 
   --text-dark: #38242C;
   --text-muted: #897780;
 
   /* Typography */
-  --font-serif: "Cormorant Garamond", serif;
+  --font-heading: "Cormorant Garamond", serif;
   --font-script: Allura, cursive;
-  --font-sans: "Montserrat", sans-serif;
+  --font-body: "Montserrat", sans-serif;
 
   /* Spacing */
   --space-sm: 1rem;
@@ -82,9 +76,9 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   color: var(--text-dark);
-  background: var(--ivory);
+  background: var(--warm-ivory);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -109,10 +103,9 @@ img {
 
 .section {
   padding: var(--space-lg) var(--space-sm);
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
 .container {
@@ -140,7 +133,7 @@ img {
 }
 
 .section-head .kicker {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.85rem;
   letter-spacing: 0.45em;
   text-transform: uppercase;
@@ -151,7 +144,7 @@ img {
 }
 
 .section-head h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 600;
   color: var(--text-dark);
@@ -160,7 +153,7 @@ img {
 }
 
 .section-head p.sub {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: clamp(1rem, 1.5vw, 1.4rem);
   color: var(--text-muted);
   margin-top: 1rem;
@@ -172,7 +165,7 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -209,7 +202,7 @@ img {
 }
 
 .btn-fill {
-  background: var(--plum);
+  background: var(--deep-plum);
   color: var(--white);
 }
 
@@ -223,8 +216,8 @@ img {
 }
 
 .btn-gold {
-  background: var(--champagne);
-  color: var(--plum-dark);
+  background: var(--champagne-gold);
+  color: var(--dark-plum);
 }
 
 .btn-gold:hover {
@@ -243,7 +236,7 @@ img {
   border: none;
   padding: 0;
   color: var(--dusty-rose);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.9rem;
   text-decoration: underline;
   cursor: pointer;

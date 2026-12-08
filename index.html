@@ -49,8 +49,8 @@
   <!-- 1. CINEMATIC OPENING — ENVELOPE                                  -->
   <!-- ================================================================ -->
   <section id="opening" class="overflow-hidden">
-    <div class="opening-cover">
-      <a href="#hero" class="skip-intro">Skip intro</a>
+    <div class="opening-cover" id="openingCover">
+      <a href="#hero" class="skip-intro" id="skipIntro">Skip intro</a>
 
       <div class="particles" id="openingParticles"></div>
       <div class="petals" id="openingPetals"></div>
@@ -61,7 +61,7 @@
       <div class="corner br"></div>
       <div class="gold-frame"></div>
 
-      <div class="opening-text">
+      <div class="opening-text" data-reveal="up" data-stagger>
         <div class="invite-line">You are cordially invited</div>
         <div class="monogram" aria-label="R I">R | I</div>
         <div class="couple-display font-script">Rita &amp; Isaac</div>
@@ -69,10 +69,10 @@
         <div class="tagline">A celebration of love</div>
       </div>
 
-      <div class="envelope-scene">
-        <div class="envelope">
+      <div class="envelope-scene" data-reveal="scale">
+        <div class="envelope" id="envelope" role="button" aria-label="Open the invitation" tabindex="0">
           <div class="envelope-base" id="envelopeBase"></div>
-          <div class="envelope-front"></div>
+          <div class="envelope-front" id="envelopeFront"></div>
           <div class="envelope-flap" id="envelopeFlap"></div>
 
           <div class="wax-seal" id="waxSeal" aria-label="Wax seal">
@@ -81,7 +81,7 @@
         </div>
       </div>
 
-      <button id="btnOpen" class="btn btn-fill btn-lg">Open your invitation</button>
+      <button id="btnOpen" class="btn btn-fill btn-lg" data-reveal="up">Open your invitation</button>
 
       <div class="invitation-card" id="invitationCard">
         <div class="card-monogram">R | I</div>
@@ -156,11 +156,11 @@
   <!-- ================================================================ -->
   <section id="hero" class="section bg-plum-dark overflow-hidden">
     <div class="hero-media">
-      <div class="hero-image">
+      <div class="hero-image image-reveal" data-reveal="image">
         <img
           src="assets/images/hero-couple.jpg"
           alt="Rita & Isaac — wedding couple portrait"
-          class="hero-img"
+          class="hero-img gentle-zoom"
           loading="eager"
           decoding="async"
           width="810"
@@ -170,7 +170,7 @@
       <div class="hero-overlay"></div>
     </div>
 
-    <div class="hero-content">
+    <div class="hero-content" data-reveal="up">
       <div class="hero-eyebrow">The wedding celebration</div>
       <h1 class="hero-title">Rita<span class="hero-ampersand font-script">&amp;</span>Isaac</h1>
       <div class="hero-date">Saturday, 23rd January 2027</div>
@@ -188,13 +188,13 @@
   <!-- ================================================================ -->
   <section id="formal-invitation" class="section bg-ivory">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-reveal="up">
         <span class="kicker">Family invitation</span>
         <h2>With the blessings of our families</h2>
         <p class="sub">A celebration of two families, one love.</p>
       </div>
 
-      <div class="invitation-stationery reveal delay-1">
+      <div class="invitation-stationery reveal" data-reveal="up">
         <div class="stationery-frame"></div>
         <div class="corner-art tl"></div>
         <div class="corner-art tr"></div>
@@ -226,38 +226,48 @@
   <!-- ================================================================ -->
   <!-- 4. COUNTDOWN                                                     -->
   <!-- ================================================================ -->
-  <section id="countdown" class="section bg-plum-dark overflow-hidden">
-    <div class="countdown-deco"></div>
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Counting down to forever</span>
-        <h2>The beginning of a beautiful new chapter</h2>
+  <section id="countdown" class="countdown-section bg-plum-dark overflow-hidden">
+    <div class="countdown-heading" data-reveal="up">
+      <span class="eyebrow">The celebration begins in</span>
+      <h2>Counting down to forever</h2>
+      <p>Saturday, 23 January 2027 · 1:00 PM</p>
+    </div>
+
+    <div
+      class="countdown"
+      id="wedding-countdown"
+      role="timer"
+      aria-label="Countdown to the wedding"
+      aria-live="off"
+    >
+      <div class="countdown-unit">
+        <span class="countdown-number" id="countdown-days">000</span>
+        <span class="countdown-label">Days</span>
       </div>
 
-      <div id="countdownActive" class="countdown-units reveal delay-1">
-        <div class="countdown-unit">
-          <div class="value" id="cd-days">00</div>
-          <div class="label">Days</div>
-        </div>
-        <div class="countdown-unit">
-          <div class="value" id="cd-hours">00</div>
-          <div class="label">Hours</div>
-        </div>
-        <div class="countdown-unit">
-          <div class="value" id="cd-minutes">00</div>
-          <div class="label">Minutes</div>
-        </div>
-        <div class="countdown-unit">
-          <div class="value" id="cd-seconds">00</div>
-          <div class="label">Seconds</div>
-        </div>
+      <span class="countdown-separator">:</span>
+
+      <div class="countdown-unit">
+        <span class="countdown-number" id="countdown-hours">00</span>
+        <span class="countdown-label">Hours</span>
       </div>
 
-      <div id="countdownDone" class="countdown-done reveal delay-2">
-        <div class="done-line font-script">The day we have been waiting for is here!</div>
-        <div class="done-sub">23rd January 2027</div>
+      <span class="countdown-separator">:</span>
+
+      <div class="countdown-unit">
+        <span class="countdown-number" id="countdown-minutes">00</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+
+      <span class="countdown-separator">:</span>
+
+      <div class="countdown-unit">
+        <span class="countdown-number" id="countdown-seconds">00</span>
+        <span class="countdown-label">Seconds</span>
       </div>
     </div>
+
+    <p id="countdown-message" class="countdown-message"></p>
   </section>
 
   <!-- ================================================================ -->
@@ -265,95 +275,21 @@
   <!-- ================================================================ -->
   <section id="our-story" class="section bg-ivory">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-reveal="up">
         <span class="kicker">Our story</span>
-        <h2>Every love story is beautiful</h2>
-        <p class="sub">But ours is our favourite.</p>
+        <h2>A love that keeps growing</h2>
+        <p class="sub">Rita's story, in her own words.</p>
       </div>
 
-      <p class="story-note">
-        This space is reserved for Rita and Isaac’s own words. The chapters below are
-        illustrative placeholders awaiting the couple’s real story — none of them are
-        verified milestones.
-      </p>
+      <div class="story-grid" data-stagger>
+        <!-- Story chapters (alternating photo/text, built by JS from wedding-data.js) -->
+        <div id="storyChapters"></div>
+      </div>
 
-      <div class="story-timeline" aria-label="Rita and Isaac's relationship timeline">
-        <div class="story-stage reveal" data-stage="1">
-          <div class="stage-marker">01</div>
-          <div class="stage-content">
-            <div class="stage-image">
-              <img
-                src="assets/images/couple-portrait-01.jpg"
-                alt="Rita & Isaac"
-                loading="lazy"
-                width="810"
-                height="1080"
-              />
-            </div>
-            <div class="stage-text">
-              <h3>The Beginning</h3>
-              <p>Every love story begins with a moment that seems ordinary — until it is not. Rita and Isaac’s story is one of connection, partnership, and a lifetime still unfolding.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="story-stage reveal reverse" data-stage="2">
-          <div class="stage-marker">02</div>
-          <div class="stage-content">
-            <div class="stage-image">
-              <img
-                src="assets/images/couple-portrait-02.jpg"
-                alt="Rita & Isaac"
-                loading="lazy"
-                width="810"
-                height="1080"
-              />
-            </div>
-            <div class="stage-text">
-              <h3>The Connection</h3>
-              <p>From acquaintance to something deeper: mutual respect, shared values, and the quiet certainty of having found one another.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="story-stage reveal" data-stage="3">
-          <div class="stage-marker">03</div>
-          <div class="stage-content">
-            <div class="stage-text text-first">
-              <h3>The Journey</h3>
-              <p>A path of growth and discovery — learning, laughing, and dreaming side by side.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="story-stage reveal reverse" data-stage="4">
-          <div class="stage-marker">04</div>
-          <div class="stage-content">
-            <div class="stage-text text-first">
-              <h3>The Promise</h3>
-              <p>A promise made in love, witnessed by family, and sealed for a lifetime.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="story-stage reveal" data-stage="5">
-          <div class="stage-marker">05</div>
-          <div class="stage-content">
-            <div class="stage-image">
-              <img
-                src="assets/images/engagement-01.jpg"
-                alt="Rita & Isaac"
-                loading="lazy"
-                width="810"
-                height="1080"
-              />
-            </div>
-            <div class="stage-text">
-              <h3>The Forever</h3>
-              <p>On Saturday, 23rd January 2027, Rita and Isaac begin forever, surrounded by the people they love most.</p>
-            </div>
-          </div>
-        </div>
+      <!-- Expandable Q&A moments -->
+      <div class="story-qa" data-reveal="up">
+        <h2 class="qa-heading">Questions &amp; answers</h2>
+        <div id="storyQa"></div>
       </div>
     </div>
   </section>
@@ -361,27 +297,54 @@
   <!-- ================================================================ -->
   <!-- 6. INTERACTIVE PHOTO PUZZLE                                      -->
   <!-- ================================================================ -->
-  <section id="puzzle" class="section bg-rose-pale">
+  <section id="puzzle" class="puzzle-section bg-rose-pale">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">A little something for our guests</span>
-        <h2>Can you put our love story back together?</h2>
+      <div class="section-head reveal" data-reveal="up">
+        <span class="kicker">A little game of love</span>
+        <h2>Put the pieces together</h2>
+        <p class="sub">A little puzzle for you. Can you bring our picture together?</p>
       </div>
 
-      <div class="puzzle-content reveal delay-1">
-        <div class="puzzle-moves">Moves: <span id="puzzleMoves">0</span></div>
-        <div class="puzzle-board-wrap" id="puzzleBoardWrap">
-          <div class="puzzle-board" id="puzzleBoard"></div>
+      <div class="puzzle-layout">
+        <div class="puzzle-intro reveal" data-reveal="up">
+          <span class="eyebrow">A little game of love</span>
+          <h2>Put the pieces together</h2>
+          <p>A little puzzle for you. Can you bring our picture together?</p>
         </div>
+
+        <div
+          id="photo-puzzle"
+          class="photo-puzzle"
+          role="group"
+          aria-label="Sliding photo puzzle"
+          tabindex="0"
+        ></div>
+
         <div class="puzzle-controls">
-          <button class="btn btn-outline btn-sm" id="puzzleReset">Reset puzzle</button>
-        </div>
-      </div>
+          <div class="puzzle-stat">
+            <span>Moves</span>
+            <strong id="puzzle-moves">0</strong>
+          </div>
 
-      <div id="puzzleComplete" class="puzzle-complete" role="dialog" aria-modal="true" aria-label="Puzzle complete">
-        <div class="celebrate font-script">You did it!</div>
-        <div class="message">
-          You completed our love puzzle! We can't wait to celebrate with you.
+          <div class="puzzle-stat">
+            <span>Time</span>
+            <strong id="puzzle-time">00:00</strong>
+          </div>
+
+          <button id="puzzle-restart" type="button" class="btn btn-fill btn-sm">
+            Restart puzzle
+          </button>
+        </div>
+
+        <p id="puzzle-status" aria-live="polite">Tap a tile beside the empty space to move it.</p>
+
+        <div id="puzzle-complete" class="puzzle-complete" hidden>
+          <span class="puzzle-complete-script">Beautifully done!</span>
+          <h3>You put the pieces together.</h3>
+          <p>Just like Rita and Isaac.</p>
+          <button id="puzzle-play-again" type="button" class="btn btn-outline btn-sm">
+            Play again
+          </button>
         </div>
       </div>
     </div>
@@ -392,13 +355,13 @@
   <!-- ================================================================ -->
   <section id="gallery" class="section bg-ivory">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-reveal="up">
         <span class="kicker">Our moments</span>
         <h2>A collection of beautiful moments</h2>
         <p class="sub">Little memories. Endless love.</p>
       </div>
 
-      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="gallery-grid" id="galleryGrid" data-stagger></div>
     </div>
   </section>
 
@@ -407,11 +370,9 @@
   <!-- ================================================================ -->
   <section id="calendar" class="section bg-plum-dark overflow-hidden">
     <div class="container">
-      <div class="calendar-content reveal">
+      <div class="calendar-content reveal" data-reveal="up">
         <div class="calendar-save">Save the date</div>
-        <div class="calendar-date-big font-serif">
-          Saturday, 23rd January 2027
-        </div>
+        <div class="calendar-date-big font-heading">Saturday, 23rd January 2027</div>
         <div class="calendar-time">1:00 PM</div>
 
         <div class="calendar-grid-wrap">
@@ -431,34 +392,22 @@
   <!-- ================================================================ -->
   <section id="programme" class="section bg-ivory">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-reveal="up">
         <span class="kicker">The celebration</span>
         <h2>Programme of the day</h2>
       </div>
 
-      <div class="programme-content reveal delay-1">
+      <div class="programme-content reveal" data-reveal="up">
         <div class="programme-toggle">
           <button class="btn btn-outline btn-md" id="toggleProgramme">View programme</button>
         </div>
 
         <div id="programmeCollapse" class="programme-collapse">
           <div class="programme-timeline">
-            <div class="programme-item reveal confirmed">
+            <div class="programme-item reveal confirmed" data-reveal="up">
               <div class="time">1:00 PM</div>
               <div class="title">Wedding Ceremony</div>
               <div class="location">AR EVENT PLACE, Agbarho, Delta State, Nigeria</div>
-            </div>
-            <div class="programme-item reveal">
-              <div class="time">TBD</div>
-              <div class="title">Guest Arrival &amp; Seating</div>
-              <div class="location">AR EVENT PLACE</div>
-              <div class="note">To be confirmed by the family.</div>
-            </div>
-            <div class="programme-item reveal">
-              <div class="time">TBD</div>
-              <div class="title">Reception &amp; Celebration</div>
-              <div class="location">AR EVENT PLACE</div>
-              <div class="note">To be confirmed by the family.</div>
             </div>
           </div>
         </div>
@@ -471,15 +420,15 @@
   <!-- ================================================================ -->
   <section id="venue" class="section bg-plum-dark overflow-hidden">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-reveal="up">
         <span class="kicker">Where we say I do</span>
         <h2>AR Event Place</h2>
       </div>
 
-      <div class="venue-card reveal delay-1">
+      <div class="venue-card reveal" data-reveal="up">
         <div class="venue-icon" aria-hidden="true">&#127969;</div>
-        <div class="venue-title font-serif">AR Event Place</div>
-        <div class="venue-address font-serif">
+        <div class="venue-title font-heading">AR Event Place</div>
+        <div class="venue-address font-heading">
           Along Ewhere Road, before the Glass Church,<br />
           Agbarho, Delta State, Nigeria
         </div>
@@ -501,13 +450,13 @@
   <!-- ================================================================ -->
   <section id="dress-code" class="section bg-ivory">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-reveal="up">
         <span class="kicker">Dressing for the occasion</span>
         <h2>Colours of the day</h2>
         <p class="sub">Dusty Rose &amp; Plum</p>
       </div>
 
-      <div class="dress-grid reveal delay-1">
+      <div class="dress-grid reveal" data-reveal="up">
         <div class="swatch plum-swatch">
           <div class="swatch-label">Deep Plum</div>
           <div class="swatch-note">Elegant. Timeless. Romantic.</div>
@@ -529,28 +478,18 @@
   <!-- ================================================================ -->
   <section id="rsvp" class="section bg-plum-dark overflow-hidden">
     <div class="container">
-      <div class="rsvp-panel reveal delay-1">
+      <div class="rsvp-panel reveal" data-reveal="up">
         <div class="rsvp-eyebrow">We would love to celebrate with you</div>
-        <div class="rsvp-title font-serif">Your presence would mean the world to us.</div>
-        <div class="rsvp-text font-serif">
+        <div class="rsvp-title font-heading">Your presence would mean the world to us.</div>
+        <div class="rsvp-text font-heading">
           Kindly let us know if you will be able to join us on this special day.
         </div>
 
         <div class="rsvp-buttons">
-          <a
-            id="rsvpAccept"
-            class="btn btn-fill btn-lg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a id="rsvpAccept" class="btn btn-fill btn-lg" target="_blank" rel="noopener noreferrer">
             Joyfully Accept
           </a>
-          <a
-            id="rsvpDecline"
-            class="btn btn-outline btn-lg"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a id="rsvpDecline" class="btn btn-outline btn-lg" target="_blank" rel="noopener noreferrer">
             Unfortunately Decline
           </a>
         </div>
@@ -569,9 +508,9 @@
     <div class="particles" id="closingParticles"></div>
     <div class="petals" id="closingPetals"></div>
 
-    <div class="closing-content reveal">
+    <div class="closing-content reveal" data-reveal="up">
       <div class="closing-eyebrow font-script">Two hearts.</div>
-      <div class="closing-names font-serif">One love.<br />One forever.</div>
+      <div class="closing-names font-heading">One love.<br />One forever.</div>
       <div class="closing-date">Rita &amp; Isaac &bull; 23.01.2027</div>
       <div class="closing-quote">
         "Your presence is our greatest gift."
@@ -585,6 +524,7 @@
   <!-- Modules                                                          -->
   <!-- ================================================================ -->
   <script type="module" src="js/wedding-data.js"></script>
+  <script type="module" src="js/animations.js"></script>
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/countdown.js"></script>
   <script type="module" src="js/puzzle.js"></script>
