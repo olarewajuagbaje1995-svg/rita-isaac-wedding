@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Animations & keyframes
+   ========================================================================== */
+
+/* Reveal utilities */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in {
+  animation: fadeIn var(--transition-base) both;
+}
+
+/* Gentle float */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Gentle scale pulse */
+@keyframes pulseSoft {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.85; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pulse-soft {
+  animation: pulseSoft 4s ease-in-out infinite;
+}
+
+/* Gentle zoom for hero image */
+@keyframes gentleZoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.gentle-zoom {
+  animation: gentleZoom 10s ease-in-out infinite;
+}
+
+/* Wax seal glow */
+@keyframes sealGlow {
+  0% { box-shadow: 0 0 0 0 rgba(214, 183, 122, 0.6); }
+  70% { box-shadow: 0 0 20px 12px rgba(214, 183, 122, 0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(214, 183, 122, 0); }
+}
+.seal-glow {
+  animation: sealGlow 2.5s ease-in-out infinite;
+}
+
+/* Envelope opening (flap rotates open) */
+@keyframes flapOpen {
+  0% { transform: rotateX(0); }
+  100% { transform: rotateX(-115deg); }
+}
+.flap-open {
+  animation: flapOpen 900ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Card rise */
+@keyframes cardRise {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-140px) scale(1.05); opacity: 1; }
+}
+.card-rise {
+  animation: cardRise 900ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* Envelope base scale down (card emerges) */
+@keyframes baseSettle {
+  0% { transform: scale(1); }
+  100% { transform: scale(0.85); }
+}
+.base-settle {
+  animation: baseSettle 900ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+/* Number bounce for countdown */
+@keyframes numberFlip {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.number-flip {
+  animation: numberFlip 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* Particle float */
+@keyframes particleFloat {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(30deg); opacity: 0; }
+}
+
+/* Petal float */
+@keyframes petalFloat {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Scroll indicator bounce */
+@keyframes scrollBounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+  100% { transform: translateY(0); }
+}
+.scroll-bounce {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* Audio equalizer bars */
+@keyframes eq1 { 0%,100% { transform: scaleY(0.35); } 50% { transform: scaleY(0.9); } }
+@keyframes eq2 { 0%,100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+@keyframes eq3 { 0%,100% { transform: scaleY(0.6); } 50% { transform: scaleY(0.7); } }
+@keyframes eq4 { 0%,100% { transform: scaleY(0.3); } 50% { transform: scaleY(0.85); } }
+@keyframes eq5 { 0%,100% { transform: scaleY(0.5); } 50% { transform: scaleY(0.95); } }
+
+.eq-bar-1 { animation: eq1 1.2s ease-in-out infinite; }
+.eq-bar-2 { animation: eq2 1s ease-in-out infinite 0.1s; }
+.eq-bar-3 { animation: eq3 1.1s ease-in-out infinite 0.2s; }
+.eq-bar-4 { animation: eq4 1.3s ease-in-out infinite 0.05s; }
+.eq-bar-5 { animation: eq5 1s ease-in-out infinite 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar-1, .eq-bar-2, .eq-bar-3, .eq-bar-4, .eq-bar-5 {
+    animation: none;
+    transform: scaleY(0.5);
+  }
+  .puzzle-tile.moving {
+    animation: none;
+  }
+  .number-flip {
+    animation: none;
+  }
+}
+
+/* Puzzle tile slide */
+@keyframes tileSlide {
+  from { transform: var(--tile-from, translate(0,0)); }
+  to { transform: var(--tile-to, translate(0,0)); }
+}
+.puzzle-tile {
+  transition: transform 350ms cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
+}
+
+.puzzle-tile.moving {
+  animation: tileSlide 350ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+.puzzle-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+  cursor: grab;
+}
+
+.puzzle-tile:active {
+  cursor: grabbing;
+}
+
+.puzzle-tile.completed {
+  box-shadow: 0 0 0 3px var(--dusty-rose), var(--shadow-soft);
+}
+
+/* Modal / lightbox */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 10, 14, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+  transform: scale(0.9);
+  transition: transform var(--transition-base);
+}
+
+.lightbox-overlay.open .lightbox-content {
+  transform: scale(1);
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-deep);
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: -2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif);
+  color: var(--white);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -3.5rem;
+  right: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--dusty-rose);
+  border: none;
+  border-radius: 50%;
+  color: var(--white);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+  z-index: 1001;
+}
+
+.lightbox-close:hover {
+  background: var(--burgundy);
+  transform: scale(1.1);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: var(--white);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+  transition: background var(--transition-fast);
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.lightbox-prev { left: -4.5rem; }
+.lightbox-next { right: -4.5rem; }
+
+/* Mid breakpoints (tablet / small desktop): keep lightbox nav inside viewport */
+@media (min-width: 431px) and (max-width: 1024px) {
+  .lightbox-prev { left: 1rem; }
+  .lightbox-next { right: 1rem; }
+}
+
+/* Skip intro link */
+.skip-intro {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rose-light);
+  text-decoration: none;
+  border: 1px solid var(--rose-light);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.9rem;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(4px);
+  background: rgba(17, 10, 14, 0.35);
+}
+
+.skip-intro:hover {
+  color: var(--champagne);
+  border-color: var(--champagne);
+  background: rgba(214, 183, 122, 0.15);
+}

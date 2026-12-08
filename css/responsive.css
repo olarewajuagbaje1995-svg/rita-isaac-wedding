@@ -1,0 +1,84 @@
+/* ==========================================================================
+   RITA & ISAAC — THE ART OF FOREVER
+   Responsive refinements (mobile-first)
+   ========================================================================== */
+
+/* 360px – 430px phones */
+@media (max-width: 430px) {
+  .lightbox-prev { left: 1rem; }
+  .lightbox-next { right: 1rem; }
+
+  :root {
+    --space-lg: 3rem;
+    --space-xl: 4rem;
+  }
+
+  .opening-text .monogram { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+  .opening-text .couple-display { font-size: clamp(1.4rem, 7vw, 2rem); }
+
+  .envelope-scene { max-width: 280px; height: 190px; }
+  .wax-seal { width: 44px; height: 44px; }
+  .wax-seal .monogram-seal { font-size: 0.95rem; }
+
+  .hero-title { font-size: clamp(1.9rem, 11vw, 3rem); }
+  .hero-ampersand { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+
+  .invitation-stationery { padding: 2rem 1.25rem; }
+  .invitation-body .names { font-size: clamp(1.75rem, 6vw, 2.2rem); }
+
+  .countdown-unit { min-width: 70px; }
+  .countdown-unit .value { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+
+  .story-stage { gap: 1.5rem; }
+  .story-image { aspect-ratio: 3/4; }
+
+  .gallery-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+  .gallery-item { aspect-ratio: 3/4; }
+
+  .puzzle-board-wrap { max-width: 320px; }
+  .puzzle-board { gap: 5px; padding: 5px; }
+
+  .calendar-table { width: 240px; }
+  .calendar-table td { width: 28px; height: 28px; font-size: 0.75rem; }
+
+  .rsvp-buttons { flex-direction: column; gap: 0.9rem; }
+
+  .main-nav { padding: 0.85rem 1rem; }
+  .nav-links { gap: 1.5rem; }
+  .nav-links a { font-size: 0.8rem; }
+
+  .music-control { bottom: 1rem; right: 1rem; }
+  .back-to-top { bottom: 1rem; left: 1rem; }
+
+  .closing-names { font-size: clamp(2rem, 10vw, 3rem); }
+}
+
+/* Tablets */
+@media (min-width: 431px) and (max-width: 1024px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .gallery-item { aspect-ratio: 4/5; }
+  .gallery-item.hero { grid-column: span 1; grid-row: span 1; }
+
+  .dress-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .swatch { aspect-ratio: auto; padding: 2.5rem 2rem; }
+
+  .story-stage { grid-template-columns: 1fr; gap: var(--space-md); }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+  .section { min-height: 100vh; padding: var(--space-xl) 0; }
+  .hero-content { padding: var(--space-xl) 0; }
+  .closing-content { padding: var(--space-xl) 0; }
+
+  .story-grid { gap: var(--space-xl); }
+  .story-stage { grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
+
+  .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .gallery-item { aspect-ratio: 4/5; }
+  .gallery-item.hero { grid-column: span 2; grid-row: span 2; }
+
+  .dress-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+
+  .rsvp-buttons { flex-direction: row; gap: 1.5rem; }
+}
