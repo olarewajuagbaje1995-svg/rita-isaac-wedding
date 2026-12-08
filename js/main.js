@@ -106,6 +106,15 @@ if (btnOpen) {
   });
 }
 
+/* Replace no-js with js once the script runs so reveal content stays
+   visible even if JS fails to load entirely. */
+const htmlRoot = document.documentElement;
+if (htmlRoot.classList.contains("no-js")) {
+  htmlRoot.classList.replace("no-js", "js");
+} else {
+  htmlRoot.classList.add("js");
+}
+
 if (skipIntro) {
   skipIntro.addEventListener("click", (e) => {
     e.preventDefault();
@@ -240,13 +249,11 @@ async function initMusic() {
   const avail = isAvailable();
 
   if (!avail) {
-    // No soundtrack supplied — keep the control inactive.
-    musicControl.classList.add("inactive");
-    musicBtn.disabled = true;
-    musicLabel.textContent = "No soundtrack";
+    // No soundtrack supplied — keep the control completely hidden (Phase 12).
     return;
   }
 
+  musicControl.style.display = "flex";
   musicControl.classList.remove("inactive");
   musicBtn.disabled = false;
 

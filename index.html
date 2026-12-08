@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="no-js" lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,15 +19,13 @@
     property="og:description"
     content="Celebrate the wedding of Rita Aruoriwo-Oghene and Isaac Tolulope on Saturday, 23 January 2027."
   />
-  <meta
-    property="og:image"
-    content="assets/images/hero-couple.jpg"
-  />
+  <meta property="og:image" content="assets/images/hero-couple.jpg" />
   <meta property="og:image:alt" content="Rita & Isaac — The Art of Forever" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="canonical" href="https://rita-and-isaac.example/" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -134,7 +132,8 @@
 
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <div class="music-control" id="musicControl" aria-label="Music control">
+  <!-- Audio control — completely hidden by default; shown by JS only when a soundtrack exists -->
+  <div class="music-control" id="musicControl" aria-label="Music control" style="display:none;">
     <button id="musicBtn" class="music-btn" aria-label="Play/pause music">
       <svg viewBox="0 0 24 24">
         <polygon points="5,3 19,12 5,21" fill="currentColor" stroke="none"/>
@@ -155,32 +154,30 @@
   <!-- ================================================================ -->
   <!-- 2. MAIN HERO                                                     -->
   <!-- ================================================================ -->
-  <section id="hero" class="section bg-plum overflow-hidden">
+  <section id="hero" class="section bg-plum-dark overflow-hidden">
     <div class="hero-media">
-      <img
-        src="assets/images/hero-couple.jpg"
-        alt="Rita & Isaac — wedding couple portrait"
-        class="hero-img"
-        loading="eager"
-        decoding="async"
-      />
+      <div class="hero-image">
+        <img
+          src="assets/images/hero-couple.jpg"
+          alt="Rita & Isaac — wedding couple portrait"
+          class="hero-img"
+          loading="eager"
+          decoding="async"
+          width="810"
+          height="1080"
+        />
+      </div>
+      <div class="hero-overlay"></div>
     </div>
-    <div class="hero-overlay"></div>
-    <div class="hero-vignette"></div>
 
     <div class="hero-content">
       <div class="hero-eyebrow">The wedding celebration</div>
-      <div class="hero-title font-serif">
-        Rita<span class="hero-ampersand font-script">&amp;</span>Isaac
-      </div>
+      <h1 class="hero-title">Rita<span class="hero-ampersand font-script">&amp;</span>Isaac</h1>
       <div class="hero-date">Saturday, 23rd January 2027</div>
-      <div class="hero-quote">
-        "Two hearts, one beautiful journey, one forever."
-      </div>
     </div>
 
     <div class="scroll-explore">
-      <div class="scroll-explose-text">Scroll to explore</div>
+      <div class="scroll-explore-text">Scroll to explore</div>
       <div class="scroll-line"></div>
       <div class="scroll-dot"></div>
     </div>
@@ -274,64 +271,87 @@
         <p class="sub">But ours is our favourite.</p>
       </div>
 
-      <div class="story-grid">
-        <div class="story-stage reveal" id="stage1">
-          <div class="story-marker">1</div>
-          <div class="story-image">
-            <img src="assets/images/couple-portrait-01.jpg" alt="Rita & Isaac" loading="lazy" />
-          </div>
-          <div class="story-text">
-            <h3>The Beginning</h3>
-            <p>Rita and Isaac's story begins with a moment neither of them could have known would change everything.</p>
-            <div class="story-details">Placeholder content — the couple will supply the real story.</div>
+      <p class="story-note">
+        This space is reserved for Rita and Isaac’s own words. The chapters below are
+        illustrative placeholders awaiting the couple’s real story — none of them are
+        verified milestones.
+      </p>
+
+      <div class="story-timeline" aria-label="Rita and Isaac's relationship timeline">
+        <div class="story-stage reveal" data-stage="1">
+          <div class="stage-marker">01</div>
+          <div class="stage-content">
+            <div class="stage-image">
+              <img
+                src="assets/images/couple-portrait-01.jpg"
+                alt="Rita & Isaac"
+                loading="lazy"
+                width="810"
+                height="1080"
+              />
+            </div>
+            <div class="stage-text">
+              <h3>The Beginning</h3>
+              <p>Every love story begins with a moment that seems ordinary — until it is not. Rita and Isaac’s story is one of connection, partnership, and a lifetime still unfolding.</p>
+            </div>
           </div>
         </div>
 
-        <div class="story-stage reveal reverse" id="stage2">
-          <div class="story-marker">2</div>
-          <div class="story-image">
-            <img src="assets/images/couple-portrait-02.jpg" alt="Rita & Isaac" loading="lazy" />
-          </div>
-          <div class="story-text">
-            <h3>The Connection</h3>
-            <p>What started as an acquaintance grew into a deep connection built on friendship, respect and love.</p>
-            <div class="story-details">Placeholder content — the couple will supply the real story.</div>
-          </div>
-        </div>
-
-        <div class="story-stage reveal" id="stage3">
-          <div class="story-marker">3</div>
-          <div class="story-image">
-            <div class="story-image placeholder">Photo to be supplied by the couple</div>
-          </div>
-          <div class="story-text">
-            <h3>The Journey</h3>
-            <p>Together they have walked a journey of growth, laughter, and shared dreams.</p>
-            <div class="story-details">Placeholder content — the couple will supply the real story.</div>
+        <div class="story-stage reveal reverse" data-stage="2">
+          <div class="stage-marker">02</div>
+          <div class="stage-content">
+            <div class="stage-image">
+              <img
+                src="assets/images/couple-portrait-02.jpg"
+                alt="Rita & Isaac"
+                loading="lazy"
+                width="810"
+                height="1080"
+              />
+            </div>
+            <div class="stage-text">
+              <h3>The Connection</h3>
+              <p>From acquaintance to something deeper: mutual respect, shared values, and the quiet certainty of having found one another.</p>
+            </div>
           </div>
         </div>
 
-        <div class="story-stage reveal reverse" id="stage4">
-          <div class="story-marker">4</div>
-          <div class="story-image">
-            <div class="story-image placeholder">Photo to be supplied by the couple</div>
-          </div>
-          <div class="story-text">
-            <h3>The Promise</h3>
-            <p>A promise made in love, witnessed by family, sealed for a lifetime.</p>
-            <div class="story-details">Placeholder content — the couple will supply the real story.</div>
+        <div class="story-stage reveal" data-stage="3">
+          <div class="stage-marker">03</div>
+          <div class="stage-content">
+            <div class="stage-text text-first">
+              <h3>The Journey</h3>
+              <p>A path of growth and discovery — learning, laughing, and dreaming side by side.</p>
+            </div>
           </div>
         </div>
 
-        <div class="story-stage reveal" id="stage5">
-          <div class="story-marker">5</div>
-          <div class="story-image">
-            <img src="assets/images/engagement-01.jpg" alt="Rita & Isaac" loading="lazy" />
+        <div class="story-stage reveal reverse" data-stage="4">
+          <div class="stage-marker">04</div>
+          <div class="stage-content">
+            <div class="stage-text text-first">
+              <h3>The Promise</h3>
+              <p>A promise made in love, witnessed by family, and sealed for a lifetime.</p>
+            </div>
           </div>
-          <div class="story-text">
-            <h3>The Forever</h3>
-            <p>On 23rd January 2027, Rita and Isaac begin forever, surrounded by the people they love most.</p>
-            <div class="story-details">Placeholder content — the couple will supply the real story.</div>
+        </div>
+
+        <div class="story-stage reveal" data-stage="5">
+          <div class="stage-marker">05</div>
+          <div class="stage-content">
+            <div class="stage-image">
+              <img
+                src="assets/images/engagement-01.jpg"
+                alt="Rita & Isaac"
+                loading="lazy"
+                width="810"
+                height="1080"
+              />
+            </div>
+            <div class="stage-text">
+              <h3>The Forever</h3>
+              <p>On Saturday, 23rd January 2027, Rita and Isaac begin forever, surrounded by the people they love most.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -432,13 +452,13 @@
               <div class="time">TBD</div>
               <div class="title">Guest Arrival &amp; Seating</div>
               <div class="location">AR EVENT PLACE</div>
-              <div class="note">Placeholder — to be confirmed by the family.</div>
+              <div class="note">To be confirmed by the family.</div>
             </div>
             <div class="programme-item reveal">
               <div class="time">TBD</div>
               <div class="title">Reception &amp; Celebration</div>
               <div class="location">AR EVENT PLACE</div>
-              <div class="note">Placeholder — to be confirmed by the family.</div>
+              <div class="note">To be confirmed by the family.</div>
             </div>
           </div>
         </div>
@@ -479,7 +499,7 @@
   <!-- ================================================================ -->
   <!-- 11. DRESS CODE                                                   -->
   <!-- ================================================================ -->
-  <section id="dress-code" class="section bg-rose-pale">
+  <section id="dress-code" class="section bg-ivory">
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">Dressing for the occasion</span>
@@ -500,9 +520,6 @@
 
       <div class="dress-message">
         "Come dressed in the colours of love as we celebrate this beautiful beginning."
-      </div>
-      <div class="hashtag-note">
-        A wedding hashtag can be added here by the couple (editable in config).
       </div>
     </div>
   </section>

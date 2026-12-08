@@ -27,7 +27,7 @@ function renderGallery() {
 
   galleryImages.forEach((src, i) => {
     const item = document.createElement("div");
-    item.className = `gallery-item ${i === 0 ? "hero" : ""}`;
+    item.className = `gallery-item ${i === 0 ? "featured" : ""}`;
     item.setAttribute("role", "button");
     item.setAttribute("aria-label", `View photo ${i + 1}`);
     item.tabIndex = 0;
@@ -35,6 +35,8 @@ function renderGallery() {
     const img = document.createElement("img");
     img.src = src;
     img.alt = `Rita & Isaac — photo ${i + 1}`;
+    img.width = 810;
+    img.height = 1080;
     img.loading = i === 0 ? "eager" : "lazy";
     img.decoding = "async";
 
