@@ -398,7 +398,7 @@
         <a href="#quiz" class="game-card reveal" data-reveal="up">
           <span class="game-number">03</span>
           <h3>How Well Do You Know Rita &amp; Tolu?</h3>
-          <p>Answer 8 questions about our story.</p>
+          <p>Answer 15 questions across three stages of their story.</p>
         </a>
       </div>
     </div>
@@ -433,7 +433,15 @@
           aria-label="Sliding photo puzzle"
           tabindex="0"
         >
-          <div id="puzzle-grid" class="puzzle-grid"></div>
+          <div id="puzzle-block" class="puzzle-block"></div>
+          <button
+            id="puzzle-empty-slot"
+            type="button"
+            class="puzzle-tile puzzle-empty"
+            data-position="12"
+            aria-label="Empty movement space"
+            tabindex="-1"
+          ></button>
         </div>
 
         <div class="puzzle-controls">
@@ -510,16 +518,17 @@
             <span class="quiz-kicker">A little game of love</span>
             <h2 class="quiz-title">How well do you know Rita &amp; Tolu?</h2>
           </div>
-          <p class="quiz-intro">Answer 8 questions about their story. A perfect score calls for a celebration!</p>
+          <p class="quiz-intro">Fifteen questions in three stages — how well do you know the story of Rita &amp; Tolu?</p>
           <button id="quizStartBtn" class="btn btn-fill btn-lg">Start Quiz</button>
         </div>
 
         <!-- Question screen -->
         <div class="quiz-screen quiz-question hidden" id="quizQuestion">
           <div class="quiz-header">
-            <span class="quiz-kicker">Question <span id="quizQnum">1</span> of 8</span>
-            <div class="quiz-progress-wrap" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1">
-              <div class="quiz-progress-bar" id="quizProgressBar" style="width:12.5%"></div>
+            <span class="quiz-kicker" id="quizStageKicker">Stage 1 of 3</span>
+          <span class="quiz-stage-num" id="quizStageNum">Question <span id="quizQnum">1</span> of 5 &middot; <span id="quizOverall">1</span> of 15</span>
+            <div class="quiz-progress-wrap" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="15" aria-valuenow="1">
+              <div class="quiz-progress-bar" id="quizProgressBar" style="width:6.67%"></div>
             </div>
           </div>
           <div class="quiz-question-text" id="quizQuestionText"></div>
@@ -528,13 +537,24 @@
           <button id="quizNextBtn" class="btn btn-fill btn-sm hidden" disabled>Next</button>
         </div>
 
+        <!-- Stage-complete screen -->
+        <div class="quiz-screen quiz-stage-result hidden" id="quizStageResult">
+          <div class="quiz-header">
+            <span class="quiz-kicker">Stage complete</span>
+            <h2 class="quiz-title" id="quizStageTitle"></h2>
+          </div>
+          <div class="quiz-score" id="quizStageScore">0 / 5</div>
+          <p class="quiz-result-message" id="quizStageMessage"></p>
+          <button id="quizContinueBtn" type="button" class="btn btn-fill btn-sm">Continue to Stage 2</button>
+        </div>
+
         <!-- Results screen -->
         <div class="quiz-screen quiz-results hidden" id="quizResults">
           <div class="quiz-header">
             <span class="quiz-kicker">Results</span>
             <h2 class="quiz-title" id="quizResultsTitle"></h2>
           </div>
-          <div class="quiz-score" id="quizScore">0 / 8</div>
+          <div class="quiz-score" id="quizScore">0 / 15</div>
           <p class="quiz-result-message" id="quizResultMessage"></p>
           <button id="quizCopyResultBtn" class="btn btn-outline btn-sm">Copy Result</button>
           <button id="quizPlayAgainBtn" class="btn btn-fill btn-sm">Play Again</button>

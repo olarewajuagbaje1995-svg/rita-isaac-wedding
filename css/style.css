@@ -928,39 +928,79 @@ h1.hero-title {
 }
 
 .photo-puzzle {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
+  display: grid;
+  grid-template-columns: 3fr 1fr;   /* 3 x 4 photograph board + side movement slot */
+  grid-template-rows: 1fr;
+  gap: 3px;
+  width: min(100%, 320px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
   touch-action: manipulation;
 }
 
-/* Single board: 12 photograph tiles + 1 empty movement space (13 positions),
-   laid out 3 tiles per row so the solved board shows the complete photograph. */
-.puzzle-grid {
-  display: flex;
-  flex-wrap: wrap;
+.puzzle-block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
   gap: 3px;
-  width: min(100%, 280px);
-  margin: 0 auto;
+  padding: 4px;
   background: var(--champagne-gold);
   border-radius: var(--radius-sm);
+  width: 100%;
+  height: 100%;
 }
 
-.puzzle-grid.is-solved .puzzle-empty {
-  display: none; /* hide the empty position — the complete photograph shows */
+/* The 13th position: the empty movement slot at the side of the board. */
+.puzzle-empty-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-puzzle.is-solved #puzzle-empty-slot {
+  display: none; /* hide the side slot — the complete photograph shows */
 }
 
 .puzzle-tile {
   position: relative;
-  width: calc(33.333% - 2px);
-  aspect-ratio: 1;
+  width: 100%;
+  height: 100%;
   border: 0;
   padding: 0;
   background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   cursor: pointer;
-  transition: filter 180ms ease, transform 180ms ease;
+  transition: filter 180ms ease;
+}
+
+.puzzle-tile:hover {
+  filter: brightness(1.08);
+  z-index: 1;
+}
+
+.puzzle-tile:focus-visible {
+  outline: 3px solid var(--champagne-gold);
+  outline-offset: -3px;
+  z-index: 2;
+}
+
+.puzzle-tile.moving {
+  animation: slideTile 350ms ease-out forwards;
+}
+
+@keyframes slideTile {
+  from {
+    transform: translate(var(--tile-from, 0, 0));
+  }
+  to {
+    transform: translate(var(--tile-to, 0, 0));
+  }
+}
+
+.puzzle-empty {
+  background: var(--deep-plum);
+  cursor: default;
 }
 
 .puzzle-tile:hover {
@@ -2167,6 +2207,17 @@ h1.hero-title {
   font-weight: 600;
   display: block;
   margin-bottom: 0.75rem;
+}
+
+.quiz-stage-num {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.25rem;
 }
 
 .quiz-title {

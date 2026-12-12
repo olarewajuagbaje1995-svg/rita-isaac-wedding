@@ -68,7 +68,7 @@
 @media (min-width: 768px) {
   .hero-img { max-height: 72vh; }
   .gallery-grid { gap: 1.5rem; }
-  .puzzle-grid { gap: 0.6rem; }
+  .puzzle-block { gap: 3px; }
 }
 
 /* ---------- Desktop ---------- */
