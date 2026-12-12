@@ -1350,6 +1350,20 @@ h1.hero-title {
   color: var(--burgundy);
 }
 
+/* Memory Match face-up icons — always visible, centred, never blank. */
+.memory-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72%;
+  height: 72%;
+}
+.memory-card-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .memory-controls {
   display: flex;
   justify-content: center;

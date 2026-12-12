@@ -159,6 +159,14 @@
   .dress-grid { gap: 3rem; }
 }
 
+/* ---------- Games mobile (360px–430px) ---------- */
+@media (max-width: 430px) {
+  .puzzle-tile { touch-action: manipulation; }
+  .memory-board { gap: 0.5rem; }
+  .memory-stats { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .memory-stat { text-align: center; }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
