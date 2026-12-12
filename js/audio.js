@@ -1,5 +1,5 @@
 /**
- * audio.js — RITA & ISAAC — THE ART OF FOREVER
+ * audio.js — RITA & TOLU — THE ART OF FOREVER
  * Audio manager for the wedding soundtrack.
  *
  * Playback only starts after user interaction (browsers block autoplay).

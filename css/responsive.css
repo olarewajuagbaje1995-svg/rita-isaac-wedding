@@ -51,6 +51,9 @@
   /* Gallery — 2 columns */
   .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 
+  /* Memory Match — 4 columns on tablet and up */
+  .memory-board { grid-template-columns: repeat(4, 1fr); }
+
   /* Dress grid — 2 columns */
   .dress-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
 

@@ -1,5 +1,5 @@
 /**
- * countdown.js — RITA & ISAAC — THE ART OF FOREVER
+ * countdown.js — RITA & TOLU — THE ART OF FOREVER
  * Timezone-aware countdown to Saturday, 23 January 2027, 11:00 AM Africa/Lagos.
  *
  * Uses WEDDING_CONFIG from wedding-data.js as the single source of truth:
