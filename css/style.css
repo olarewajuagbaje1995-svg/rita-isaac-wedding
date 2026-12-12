@@ -482,16 +482,19 @@ h1.hero-title {
 }
 
 .scroll-explore {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+  position: static;        /* in the document flow — can never overlap hero content */
+  margin-top: auto;        /* pinned to the bottom of the hero flex column */
+  margin-left: auto;
+  margin-right: auto;      /* centred horizontally */
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
   animation: scrollBounce 2s ease-in-out infinite;
+  width: fit-content;
+  padding-top: 1rem;       /* breathing room beneath the wedding date */
+  padding-bottom: 2.5rem;  /* bottom breathing room */
 }
 
 .scroll-explore-text {
