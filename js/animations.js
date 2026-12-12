@@ -1,5 +1,5 @@
 /**
- * animations.js — RITA & ISAAC — THE ART OF FOREVER
+ * animations.js — RITA & TOLU — THE ART OF FOREVER
  * Complete animation system:
  *   A. Global scroll reveal system (IntersectionObserver)
  *   B. Staggered reveals

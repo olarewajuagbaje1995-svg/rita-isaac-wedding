@@ -1,5 +1,5 @@
 /**
- * main.js — RITA & ISAAC — THE ART OF FOREVER
+ * main.js — RITA & TOLU — THE ART OF FOREVER
  * Cinematic opening envelope sequence + global interactions (nav, scroll, music, back-to-top).
  *
  * Opening sequence (triggered by clicking the envelope, the wax seal, or "Open your invitation"):
@@ -38,6 +38,7 @@ const waxSeal = document.getElementById("waxSeal");
 const envelope = document.getElementById("envelope");
 const envelopeFlap = document.getElementById("envelopeFlap");
 const envelopeBase = document.getElementById("envelopeBase");
+const petalShower = document.getElementById("petalShower");
 const invitationCard = document.getElementById("invitationCard");
 
 const nav = document.getElementById("mainNav");
@@ -100,6 +101,43 @@ function spawnPetals() {
 function clearPetals() {
   const container = document.getElementById("openingPetals");
   if (container) container.innerHTML = "";
+}
+
+/* ------------------------------------------------------------------ */
+/*  Ambient rose petal shower                                         */
+/* ------------------------------------------------------------------ */
+let showerInterval = null;
+
+function spawnShowerPetal() {
+  if (reducedMotion || !petalShower) return;
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  const size = Math.random() * 8 + 6; // 6–14 px
+  petal.style.width = size + "px";
+  petal.style.height = size + "px";
+  petal.style.left = Math.random() * 100 + "%";
+  petal.style.top = "-14vh";
+  petal.style.setProperty("--petal-duration", (Math.random() * 3 + 4) + "s"); // 4–7 s
+  petal.style.setProperty("--petal-drift", (Math.random() * 60 - 30) + "vw");
+  petal.style.animationDelay = Math.random() * 2 + "s";
+  petalShower.appendChild(petal);
+  petal.addEventListener("animationend", () => petal.remove());
+}
+
+function startPetalShower() {
+  if (reducedMotion) return;
+  // Gentle initial burst so the effect is visible right away.
+  for (let i = 0; i < 10; i++) spawnShowerPetal();
+  // Continuous trickle — balanced so it never feels heavy.
+  showerInterval = setInterval(spawnShowerPetal, 500);
+}
+
+function stopPetalShower() {
+  if (showerInterval) {
+    clearInterval(showerInterval);
+    showerInterval = null;
+  }
+  if (petalShower) petalShower.innerHTML = "";
 }
 
 function endOpening() {
@@ -302,6 +340,7 @@ async function initGlobalInteractions() {
   initScrollAnimations(); // scroll reveals, stagger, image reveals, parallax
   initScrollProgress();
   initBackToTop();
+  startPetalShower();
   await initMusic();
 }
 

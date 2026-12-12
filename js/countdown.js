@@ -1,9 +1,9 @@
 /**
  * countdown.js — RITA & ISAAC — THE ART OF FOREVER
- * Timezone-aware countdown to Saturday, 23 January 2027, 1:00 PM Africa/Lagos.
+ * Timezone-aware countdown to Saturday, 23 January 2027, 11:00 AM Africa/Lagos.
  *
  * Uses WEDDING_CONFIG from wedding-data.js as the single source of truth:
- *   startUTC: 2027-01-23 12:00 UTC (= 13:00 Lagos, UTC+1, no DST)
+ *   startUTC: 2027-01-23 10:00 UTC (= 11:00 Lagos, UTC+1, no DST)
  *   endUTC:   2027-01-23 23:00 UTC (end-of-day boundary for the after-wedding message;
  *             NOT an advertised reception time)
  *
@@ -75,7 +75,7 @@ function updateWeddingCountdown() {
       }
     } else {
       if (countdownElements.message) {
-        countdownElements.message.textContent = "Thank you for celebrating Rita and Isaac's special day.";
+        countdownElements.message.textContent = "Thank you for celebrating Rita and Tolu's special day.";
       }
     }
 

@@ -1,5 +1,5 @@
 /**
- * interactions.js — RITA & ISAAC — THE ART OF FOREVER
+ * interactions.js — RITA & TOLU — THE ART OF FOREVER
  * Expand/collapse interactions (programme timeline) + WhatsApp RSVP links.
  */
 

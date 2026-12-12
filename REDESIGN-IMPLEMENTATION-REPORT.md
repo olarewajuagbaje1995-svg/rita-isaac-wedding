@@ -12,10 +12,10 @@
 The couple's public display name changed from "Rita & Isaac" to "Rita & Tolu" (monogram R | T, hashtag #RTLovestory2027). In addition to the rebrand, the following were added/repaired per the spec:
 - New "The Wedding Celebration" section (families, schedule, venue, RSVP & gift contacts, hashtag copy button)
 - New quiz game "How Well Do You Know Rita & Tolu?" (8 questions, scoring, results, copy button)
-- Falling rose petals on envelope opening
+- Falling rose petals on envelope opening + continuous ambient rose petal shower across the page (reduced-motion safe)
 - Photo puzzle repair (complete photograph when solved; smooth slide movement; intuitive arrow keys)
 - Ceremony time moved 1:00 PM → 11:00 AM (White Wedding); Reception 1:00 PM; countdown/programme/venue/calendar updated
-- Romantic background music (download attempted; Pixabay blocks bots — control stays hidden, spec-compliant)
+- Romantic background music (MP3 not obtained — Pixabay and other royalty-free sources block bots; control stays hidden per spec; place file at assets/audio/romantic-wedding-piano.mp3 to activate)
 
 Work locally only; do not push or deploy; await user approval before publishing.
 
@@ -42,8 +42,11 @@ Work locally only; do not push or deploy; await user approval before publishing.
 | `js/wedding-data.js` | Edited | Single source of truth: monogram "R | T", couple display/groom ("Tolulope"), families, time 11:00 / timeDisplay "11:00 AM", new `schedule`, `rsvpContacts`, `hashtag "#RTLovestory2027"`, story Isaac→Tolu, programme two confirmed items, rsvp messages "Hello Rita and Tolu", calendar title/description/start/end/UID "rita-tolu-wedding-20270123", `weddingStartUTC`/`weddingEndUTC` derived via `lagosToUTC("2027-01-23","11:00")` → 10:00 UTC, `WEDDING_CONFIG.startUTC` = 10:00 UTC. |
 | `js/quiz.js` | Written | NEW quiz game: 8 story-based questions, scoring, immediate feedback + explanation, results with message bands (0–2 / 3–5 / 6–7 / 8), perfect-score celebration (pulse + confetti), copy-result with actual score + #RTLovestory2027, Play Again, clipboard fallback, keyboard accessible, reduced-motion safe. |
 | `js/puzzle.js` | Edited | Repaired: smooth slide animation (`--tile-from`/`--tile-to`, `.moving`, state committed only after animation completes, moves locked during animation), completed state fills all 12 slots (no blank tile), fixed inverted arrow mapping (ArrowUp = tile above slides down), completion panel shows moves + time. |
-| `js/main.js` | Edited | Falling rose petals on envelope open (respects prefers-reduced-motion, removed on finish/skip); music session resume via sessionStorage (no autoplay on first load); imports `isPlaying`. |
+| `js/main.js` | Edited | Continuous ambient rose petal shower across the page + envelope-opening petals (both respect prefers-reduced-motion); music session resume via sessionStorage (no autoplay on first load); imports `isPlaying`. Fixed stale "RITA & ISAAC" header comment. |
 | `js/audio.js` | Edited | `AUDIO_SRC` → `assets/audio/romantic-wedding-piano.mp3`; missing file handled gracefully (control hidden). |
+| `js/countdown.js` | Edited | Fixed stale header time comment (1:00 PM/13:00 UTC → 11:00 AM/10:00 UTC) and "Rita and Isaac's special day" → "Rita and Tolu's special day". |
+| `js/gallery.js` | Edited | Fixed stale header comment and gallery labels "Rita & Isaac" → "Rita & Tolu". |
+| `js/interactions.js` | Edited | Fixed stale header comment "RITA & ISAAC" → "RITA & TOLU". |
 | `js/calendar.js` | Edited | PRODID/UID/filename/VALARM → Rita & Tolu; derives DTSTART/DTEND from imported `weddingStartUTC`/`weddingEndUTC` (single source of truth). |
 | `css/style.css` | Edited | Mobile-first nav (`.nav-links` hidden, hamburger shown, `.nav-mobile.open` block); hero restructured to flex column (image centred `object-fit: contain`, content below, no overflow); new `.wedding-celebration` card grid, `.quiz-game`/`.quiz-choice`/`.quiz-feedback` styles, `.petal-fall` + `@keyframes petalFall`; hashtag block styles. |
 | `css/responsive.css` | Edited | Desktop nav shows `.nav-links` as `flex` with `flex-wrap: wrap`, hides hamburger/mobile menu; hero desktop overrides updated; reduced-motion block retained. |

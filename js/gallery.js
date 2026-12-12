@@ -1,5 +1,5 @@
 /**
- * gallery.js — RITA & ISAAC — THE ART OF FOREVER
+ * gallery.js — RITA & TOLU — THE ART OF FOREVER
  * Editorial photo gallery with a full-screen lightbox.
  *
  * Uses all four approved couple photographs (never stock or AI-generated).
@@ -22,10 +22,10 @@ const grid = document.getElementById("galleryGrid");
 
 /* Build the list of available real images only (4 approved photos). */
 const galleryImages = [
-  { src: weddingData.images.hero, label: "Rita & Isaac — wedding portrait" },
-  { src: weddingData.images.couplePortrait01, label: "Rita & Isaac — couple portrait" },
-  { src: weddingData.images.couplePortrait02, label: "Rita & Isaac — couple portrait" },
-  { src: weddingData.images.engagement01, label: "Rita & Isaac — engagement" }
+  { src: weddingData.images.hero, label: "Rita & Tolu — wedding portrait" },
+  { src: weddingData.images.couplePortrait01, label: "Rita & Tolu — couple portrait" },
+  { src: weddingData.images.couplePortrait02, label: "Rita & Tolu — couple portrait" },
+  { src: weddingData.images.engagement01, label: "Rita & Tolu — engagement" }
 ].filter((item) => item.src);
 
 /* ------------------------------------------------------------------ */

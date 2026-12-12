@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RITA & ISAAC — THE ART OF FOREVER
+   RITA & TOLU — THE ART OF FOREVER
    Main styles — luxury editorial, mobile-first
    ========================================================================== */
 
@@ -1748,6 +1748,30 @@ h1.hero-title {
   0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
   10% { opacity: 0.9; }
   100% { transform: translateY(110vh) translateX(var(--petal-drift, 0)) rotate(360deg); opacity: 0; }
+}
+
+/* ---------- Ambient rose petal shower ---------- */
+.petal-shower {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.petal-shower .petal {
+  position: absolute;
+  pointer-events: none;
+  background: var(--dusty-rose);
+  border-radius: 60% 40% 55% 50% / 60% 50% 45% 55%;
+  opacity: 0.75;
+  animation: petalShowerFall linear forwards;
+}
+
+@keyframes petalShowerFall {
+  0% { transform: translateY(-14vh) translateX(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.8; }
+  100% { transform: translateY(112vh) translateX(var(--petal-drift, 0)) rotate(360deg); opacity: 0; }
 }
 
 /* ---------- The Wedding Celebration section ---------- */
