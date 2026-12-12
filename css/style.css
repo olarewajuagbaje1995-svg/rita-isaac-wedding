@@ -915,34 +915,16 @@ h1.hero-title {
 .puzzle-intro {
   text-align: center;
   max-width: 560px;
-  margin: 0 auto 2rem;
-}
-
-.puzzle-intro .eyebrow {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--dusty-rose);
-  font-weight: 600;
-  display: block;
-  margin-bottom: 0.75rem;
-}
-
-.puzzle-intro h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 400;
-  color: var(--text-dark);
-  margin-bottom: 0.75rem;
-  line-height: 1.2;
+  margin: 0 auto 1.5rem;
 }
 
 .puzzle-intro p {
-  font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
   color: var(--text-muted);
+  font-style: italic;
   line-height: 1.7;
+  margin: 0;
 }
 
 .photo-puzzle {
@@ -951,33 +933,29 @@ h1.hero-title {
   align-items: center;
   gap: 1rem;
   width: 100%;
-  margin: 0 auto;
   touch-action: manipulation;
 }
 
-/* 3 x 4 photograph grid (12 tiles). */
+/* Single board: 12 photograph tiles + 1 empty movement space (13 positions),
+   laid out 3 tiles per row so the solved board shows the complete photograph. */
 .puzzle-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  width: 100%;
-  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-wrap: wrap;
   gap: 3px;
-  padding: 4px;
+  width: min(100%, 280px);
+  margin: 0 auto;
   background: var(--champagne-gold);
+  border-radius: var(--radius-sm);
 }
 
-/* Empty movement space centred beneath the board. */
-.puzzle-movement-row {
-  display: flex;
-  justify-content: center;
-  width: 100%;
+.puzzle-grid.is-solved .puzzle-empty {
+  display: none; /* hide the empty position — the complete photograph shows */
 }
 
 .puzzle-tile {
   position: relative;
-  min-width: 0;
-  min-height: 0;
+  width: calc(33.333% - 2px);
+  aspect-ratio: 1;
   border: 0;
   padding: 0;
   background-repeat: no-repeat;
@@ -999,13 +977,6 @@ h1.hero-title {
 .puzzle-empty {
   background: var(--deep-plum);
   cursor: default;
-}
-
-/* Movement-space tile centred below the board — same size as one grid tile. */
-.puzzle-movement {
-  width: 100%;
-  max-width: 33.333%;
-  aspect-ratio: 1;
 }
 
 .puzzle-controls {
@@ -1131,7 +1102,7 @@ h1.hero-title {
 
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.75rem;
   margin-top: 2rem;
 }
@@ -1183,246 +1154,6 @@ h1.hero-title {
   line-height: 1.5;
 }
 
-/* ---------- Memory Match ---------- */
-.memory-section {
-  background: var(--deep-plum);
-  color: var(--warm-ivory);
-}
-
-.memory-section .section-head h2,
-.memory-section .section-head .sub {
-  color: var(--warm-ivory);
-}
-
-.memory-section .section-head .kicker {
-  color: var(--champagne-gold);
-}
-
-.memory-layout {
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.memory-stats {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.memory-stat {
-  text-align: center;
-}
-
-.memory-stat span {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--rose-light);
-}
-
-.memory-stat strong {
-  font-family: var(--font-heading);
-  font-size: 1.75rem;
-  color: var(--champagne-gold);
-  font-variant-numeric: tabular-nums;
-}
-
-.memory-board {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin: 0 auto 1.5rem;
-  max-width: 420px;
-  perspective: 1000px;
-}
-
-.memory-card {
-  position: relative;
-  aspect-ratio: 1;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  background: var(--burgundy);
-  border: 2px solid var(--dusty-rose);
-  transform-style: preserve-3d;
-  transition: transform 0.5s ease;
-}
-
-.memory-card.flipped,
-.memory-card.matched {
-  transform: rotateY(180deg);
-}
-
-.memory-card.matched {
-  border-color: var(--champagne-gold);
-  opacity: 0.85;
-}
-
-.memory-card:not(.matched):hover {
-  filter: brightness(1.15);
-}
-
-.memory-card:focus-visible {
-  outline: 3px solid var(--champagne-gold);
-  outline-offset: 2px;
-}
-
-.memory-card-inner {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.memory-card-face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.memory-card-back {
-  background: linear-gradient(135deg, var(--deep-plum), var(--burgundy));
-  border: 2px solid var(--dusty-rose);
-  box-shadow: inset 0 0 0 2px var(--champagne-gold);
-  z-index: 2;
-  transform: rotateY(0deg);
-}
-
-.memory-card-back::after {
-  content: "R | T";
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  color: var(--champagne-gold);
-  letter-spacing: 0.2em;
-}
-
-.memory-card-front {
-  background: var(--warm-ivory);
-  transform: rotateY(180deg);
-  z-index: 1;
-  overflow: hidden;
-}
-
-.memory-card-front img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Pair 3 face: wedding-themed hashtag design (no image asset required). */
-.memory-card-hashtag {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: var(--deep-plum);
-  text-align: center;
-  padding: 0.5rem;
-  box-sizing: border-box;
-}
-
-.hashtag-mark {
-  font-family: var(--font-heading);
-  font-size: 2.2rem;
-  color: var(--champagne-gold);
-  line-height: 1;
-}
-
-.hashtag-text {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  letter-spacing: 0.12em;
-  margin-top: 0.35rem;
-  color: var(--burgundy);
-}
-
-/* Memory Match face-up icons — always visible, centred, never blank. */
-.memory-card-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 72%;
-  height: 72%;
-}
-.memory-card-icon svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.memory-controls {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-
-#memory-status {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--rose-light);
-  margin-top: 1rem;
-  text-align: center;
-  min-height: 1.2rem;
-}
-
-.memory-complete {
-  margin-top: 2rem;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 500ms ease, transform 500ms ease;
-}
-
-.memory-complete[hidden] {
-  display: none;
-}
-
-.memory-complete[hidden].is-visible {
-  display: block;
-}
-
-.memory-complete.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.memory-complete-script {
-  font-family: var(--font-script);
-  font-size: clamp(1.5rem, 5vw, 2rem);
-  color: var(--champagne-gold);
-  display: block;
-  margin-bottom: 0.75rem;
-}
-
-.memory-complete h3 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  color: var(--warm-ivory);
-  margin-bottom: 0.75rem;
-}
-
-.memory-complete p {
-  font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-  color: var(--rose-light);
-  margin-bottom: 1.5rem;
-}
 
 /* ---------- Love Story Timeline ---------- */
 .timeline-section {

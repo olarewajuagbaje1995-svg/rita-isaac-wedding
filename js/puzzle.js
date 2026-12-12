@@ -1,12 +1,13 @@
 /**
  * puzzle.js — RITA & TOLU — THE ART OF FOREVER
  * Playable sliding photo puzzle: 12 photograph tiles + 1 empty movement space
- * (13 playable positions). The photograph is divided into a 3 x 4 grid (12
- * tiles). The empty movement space sits centred beneath the board and is
- * connected to the centre tile of the bottom row. Only tiles adjacent to the
- * empty space can slide into it. Shuffling uses legal moves from a solved
- * state, so every generated puzzle is solvable. When solved, all 12
- * photograph tiles are visible with no blank space inside the photograph.
+ * (13 playable positions). The photograph is divided into a 3 x 4 grid of 12
+ * square pieces. All 13 positions live in ONE board grid laid out 3 tiles per
+ * row; the empty movement space starts at the far left of the final row and
+ * moves across the connected board as tiles slide into it. Shuffling uses
+ * legal moves from a solved state, so every generated puzzle is solvable.
+ * When solved, all 12 photograph tiles are visible and the empty position is
+ * hidden, restoring the complete original photograph.
  */
 
 import { weddingData } from "./wedding-data.js";
@@ -16,7 +17,6 @@ import { weddingData } from "./wedding-data.js";
 /* ------------------------------------------------------------------ */
 const board = document.getElementById("photo-puzzle");
 const gridContainer = document.getElementById("puzzle-grid");
-const movementContainer = document.getElementById("puzzle-movement");
 const movesDisplay = document.getElementById("puzzle-moves");
 const timeDisplay = document.getElementById("puzzle-time");
 const status = document.getElementById("puzzle-status");
@@ -27,12 +27,12 @@ const completePanel = document.getElementById("puzzle-complete");
 /* ------------------------------------------------------------------ */
 /*  Configuration                                                     */
 /* ------------------------------------------------------------------ */
-// 3 columns x 4 rows = 12 photograph tiles, plus 1 empty movement space
-// centred beneath the board = 13 playable positions.
-const ROWS = 4;
+// 3 columns x 4 rows = 12 photograph positions. Position 12 is the empty
+// movement space — the 13th playable position, part of the same board grid.
 const COLS = 3;
-const GRID = ROWS * COLS;        // 12 photograph positions
-const EMPTY = GRID;              // index 12 — empty movement space (below board)
+const ROWS = 4;
+const GRID = COLS * ROWS;        // 12 photograph positions
+const EMPTY = GRID;              // index 12 — empty movement space
 const TOTAL = GRID + 1;          // 13
 
 const IMAGE =
@@ -42,30 +42,22 @@ const IMAGE =
 /* ------------------------------------------------------------------ */
 /*  Movement graph                                                    */
 /* ------------------------------------------------------------------ */
-// Orthogonal adjacency within the 3 x 4 grid (no wrapping), plus position
-// 12 (below the board) connected to position 10 (centre of bottom row).
+// Orthogonal adjacency on the row-major 3-column grid (no wrapping).
 function buildAdjacency() {
   const adj = Array.from({ length: TOTAL }, () => []);
-  const at = (r, c) => r * COLS + c;
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      const i = at(r, c);
-      if (r > 0) adj[i].push(at(r - 1, c));
-      if (r < ROWS - 1) adj[i].push(at(r + 1, c));
-      if (c > 0) adj[i].push(at(r, c - 1));
-      if (c < COLS - 1) adj[i].push(at(r, c + 1));
-    }
+  for (let i = 0; i < TOTAL; i++) {
+    const row = Math.floor(i / COLS);
+    const col = i % COLS;
+    if (row > 0) adj[i].push(i - COLS);          // up
+    if (i + COLS < TOTAL) adj[i].push(i + COLS); // down (position 12's row is partial)
+    if (col > 0) adj[i].push(i - 1);             // left
+    if (col < COLS - 1 && i + 1 < TOTAL) adj[i].push(i + 1); // right
   }
-  adj[12].push(10);
-  adj[10].push(12);
   return adj;
 }
 const ADJ = buildAdjacency();
 
-// Logical (row, column) for each position. Position 12 is row 4, col 1
-// (centred beneath the 3-column board).
 function positionRC(index) {
-  if (index === EMPTY) return { row: ROWS, col: 1 };
   return { row: Math.floor(index / COLS), col: index % COLS };
 }
 
@@ -134,11 +126,16 @@ function stopTimer() {
 /* ------------------------------------------------------------------ */
 /*  Solvable shuffle                                                  */
 /* ------------------------------------------------------------------ */
+// Walk the empty space through legal moves from a solved state. Every
+// resulting arrangement is reachable, hence solvable. The walk ends with the
+// empty space back at position 12 — the far left of the final row — so the
+// 13th position always begins at the side of the board.
 function shuffleBoard() {
   const shuffled = Array.from({ length: TOTAL }, (_, index) => index);
   let emptyIndex = EMPTY;
   let previousEmpty = -1;
-  for (let i = 0; i < 200; i++) {
+
+  for (let i = 0; i < 300; i++) {
     let choices = ADJ[emptyIndex].slice();
     const filtered = choices.filter((index) => index !== previousEmpty);
     if (filtered.length) choices = filtered;
@@ -147,6 +144,16 @@ function shuffleBoard() {
     previousEmpty = emptyIndex;
     emptyIndex = selected;
   }
+
+  // Return the empty space to the far left of the board (position 12) using
+  // only legal moves, keeping the arrangement solvable.
+  while (emptyIndex !== EMPTY) {
+    const choices = ADJ[emptyIndex].slice();
+    const selected = choices[Math.floor(Math.random() * choices.length)];
+    [shuffled[emptyIndex], shuffled[selected]] = [shuffled[selected], shuffled[emptyIndex]];
+    emptyIndex = selected;
+  }
+
   // Never start on an already-solved board.
   if (shuffled.every((value, index) => value === index)) {
     return shuffleBoard();
@@ -180,15 +187,13 @@ function styleEmptyTile(tile) {
 /* ------------------------------------------------------------------ */
 function renderBoard() {
   gridContainer.innerHTML = "";
-  movementContainer.innerHTML = "";
 
-  // Grid positions 0-11 — every cell gets a button (image or empty).
-  for (let i = 0; i < GRID; i++) {
+  for (let i = 0; i < TOTAL; i++) {
     const tileValue = tiles[i];
     const isEmpty = tileValue === EMPTY;
     const tile = document.createElement("button");
     tile.type = "button";
-    tile.className = "puzzle-tile";
+    tile.className = `puzzle-tile${isEmpty ? " puzzle-empty" : ""}`;
     tile.dataset.position = i;
     if (isEmpty) {
       styleEmptyTile(tile);
@@ -197,23 +202,6 @@ function renderBoard() {
     }
     gridContainer.appendChild(tile);
   }
-
-  // Position 12 — the movable empty space, centred beneath the board and
-  // connected to position 10 (centre of the bottom row). It renders as an
-  // image tile when it holds one (during play) and as the empty space only
-  // when it is the empty position — exactly one position is empty at all times.
-  const tileValue = tiles[EMPTY];
-  const isEmpty = tileValue === EMPTY;
-  const tile = document.createElement("button");
-  tile.type = "button";
-  tile.className = `puzzle-tile puzzle-movement${isEmpty ? " puzzle-empty" : ""}`;
-  tile.dataset.position = EMPTY;
-  if (isEmpty) {
-    styleEmptyTile(tile);
-  } else {
-    styleImageTile(tile, tileValue);
-  }
-  movementContainer.appendChild(tile);
 }
 
 /* ------------------------------------------------------------------ */
@@ -272,6 +260,8 @@ function finishGame() {
   completed = true;
   stopTimer();
 
+  board.classList.add("is-solved"); // hides the empty position, showing the complete photograph
+
   if (completePanel) {
     completePanel.hidden = false;
     completePanel.classList.add("is-visible");
@@ -295,6 +285,7 @@ function resetGame() {
   moves = 0;
   startedAt = null;
   completed = false;
+  board.classList.remove("is-solved");
 
   if (completePanel) {
     completePanel.hidden = true;
@@ -354,15 +345,8 @@ function initializePhotoPuzzle() {
   updateTimer();
   renderBoard();
 
-  // Event delegation on the grid and movement space.
+  // Single event delegation on the board — no duplicate listeners.
   gridContainer.addEventListener("click", (event) => {
-    const tile = event.target.closest(".puzzle-tile");
-    if (!tile || completed) return;
-    const position = Number(tile.dataset.position);
-    if (Number.isNaN(position)) return;
-    moveTile(position);
-  });
-  movementContainer.addEventListener("click", (event) => {
     const tile = event.target.closest(".puzzle-tile");
     if (!tile || completed) return;
     const position = Number(tile.dataset.position);

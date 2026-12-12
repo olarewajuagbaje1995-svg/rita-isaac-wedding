@@ -65,7 +65,7 @@
         <div class="invite-line">You are cordially invited</div>
         <div class="monogram" aria-label="R T">R | T</div>
         <div class="couple-display font-script">Rita &amp; Tolu</div>
-        <div class="wedding-date">23 . 01 . 2027</div>
+        <div class="wedding-date">27 . 02 . 2027</div>
         <div class="tagline">A celebration of love</div>
       </div>
 
@@ -86,7 +86,7 @@
       <div class="invitation-card" id="invitationCard">
         <div class="card-monogram">R | T</div>
         <div class="card-names font-script">Rita &amp; Tolu</div>
-        <div class="card-date">23 . 01 . 2027</div>
+        <div class="card-date">27 . 02 . 2027</div>
         <div class="card-line">A celebration of love</div>
       </div>
     </div>
@@ -390,18 +390,13 @@
           <h3>Photo Puzzle</h3>
           <p>Arrange the pieces of our photograph.</p>
         </a>
-        <a href="#memory-match" class="game-card reveal" data-reveal="up">
-          <span class="game-number">02</span>
-          <h3>Memory Match</h3>
-          <p>Find the matching pairs of us.</p>
-        </a>
         <a href="#love-timeline" class="game-card reveal" data-reveal="up">
-          <span class="game-number">03</span>
+          <span class="game-number">02</span>
           <h3>Love Story Timeline</h3>
           <p>Arrange our story in order.</p>
         </a>
         <a href="#quiz" class="game-card reveal" data-reveal="up">
-          <span class="game-number">04</span>
+          <span class="game-number">03</span>
           <h3>How Well Do You Know Rita &amp; Tolu?</h3>
           <p>Answer 8 questions about our story.</p>
         </a>
@@ -413,16 +408,9 @@
   <!-- ================================================================ -->
   <section id="puzzle" class="puzzle-section bg-rose-pale">
     <div class="container">
-      <div class="section-head reveal" data-reveal="up">
-        <span class="kicker">A little game of love</span>
-        <h2>Put the pieces together</h2>
-        <p class="sub">A little puzzle for you. Can you bring our picture together?</p>
-      </div>
 
       <div class="puzzle-layout">
         <div class="puzzle-intro reveal" data-reveal="up">
-          <span class="eyebrow">A little game of love</span>
-          <h2>Put the pieces together</h2>
           <p>A little puzzle for you. Can you bring our picture together?</p>
         </div>
 
@@ -446,7 +434,6 @@
           tabindex="0"
         >
           <div id="puzzle-grid" class="puzzle-grid"></div>
-          <div id="puzzle-movement" class="puzzle-movement-row"></div>
         </div>
 
         <div class="puzzle-controls">
@@ -474,51 +461,6 @@
           <button id="puzzle-play-again" type="button" class="btn btn-outline btn-sm">
             Play again
           </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================ -->
-  <!-- GAME: MEMORY MATCH — "FIND OUR PAIRS"                            -->
-  <!-- ================================================================ -->
-  <section id="memory-match" class="memory-section bg-plum-dark overflow-hidden">
-    <div class="container">
-      <div class="section-head reveal" data-reveal="up">
-        <h2>Memory Match — Find Our Pairs</h2>
-        <p class="sub">Turn over the cards and find the matching pairs of Rita &amp; Tolu.</p>
-      </div>
-
-      <div class="memory-layout">
-        <div class="memory-stats reveal" data-reveal="up">
-          <div class="memory-stat">
-            <span>Moves</span>
-            <strong id="memory-moves">0</strong>
-          </div>
-          <div class="memory-stat">
-            <span>Pairs</span>
-            <strong id="memory-pairs">0</strong>
-          </div>
-          <div class="memory-stat">
-            <span>Time</span>
-            <strong id="memory-time">00:00</strong>
-          </div>
-        </div>
-
-        <div class="memory-board" id="memory-board" role="grid" aria-label="Memory match cards"></div>
-
-        <div class="memory-controls">
-          <button id="memory-shuffle" type="button" class="btn btn-outline btn-sm">Shuffle</button>
-          <button id="memory-restart" type="button" class="btn btn-fill btn-sm">Restart</button>
-        </div>
-
-        <p id="memory-status" aria-live="polite">Find all matching pairs.</p>
-
-        <div id="memory-complete" class="memory-complete" hidden>
-          <span class="memory-complete-script">Wonderful!</span>
-          <h3>You found every pair.</h3>
-          <p>Just like Rita and Tolu.</p>
-          <button id="memory-play-again" type="button" class="btn btn-outline btn-sm">Play again</button>
         </div>
       </div>
     </div>
@@ -795,7 +737,6 @@
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/countdown.js"></script>
   <script type="module" src="js/puzzle.js"></script>
-  <script type="module" src="js/memory.js"></script>
   <script type="module" src="js/timeline.js"></script>
   <script type="module" src="js/gallery.js"></script>
   <script type="module" src="js/calendar.js"></script>

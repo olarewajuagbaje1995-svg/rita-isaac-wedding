@@ -51,9 +51,6 @@
   /* Gallery — 2 columns */
   .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 
-  /* Memory Match — 3 columns on tablet and up, compact and centred */
-  .memory-board { grid-template-columns: repeat(3, 1fr); max-width: 520px; }
-
   /* Dress grid — 2 columns */
   .dress-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
 
@@ -162,9 +159,6 @@
 /* ---------- Games mobile (360px–430px) ---------- */
 @media (max-width: 430px) {
   .puzzle-tile { touch-action: manipulation; }
-  .memory-board { gap: 0.5rem; }
-  .memory-stats { flex-direction: column; align-items: stretch; gap: 0.5rem; }
-  .memory-stat { text-align: center; }
 }
 
 /* ---------- Reduced motion ---------- */
