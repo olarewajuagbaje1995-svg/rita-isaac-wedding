@@ -57,6 +57,7 @@ let moves = 0;
 let startedAt = null;
 let timerInterval = null;
 let completed = false;
+let animating = false; // locks moves during a slide animation
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                           */
@@ -131,13 +132,15 @@ function renderBoard() {
     const pieceRow = Math.floor(tileValue / COLS);
     const pieceCol = tileValue % COLS;
 
-    if (tileValue === EMPTY) {
+    if (tileValue === EMPTY && !completed) {
       tile.classList.add("puzzle-empty");
       tile.disabled = true;
       tile.setAttribute("aria-hidden", "true");
       tile.tabIndex = -1;
     } else {
-      // Show the corresponding slice of the source image.
+      // Show the corresponding slice of the source image. When the puzzle is
+      // completed, the empty slot (position 11 / tileValue 11) is filled with
+      // its image piece so the full photograph is restored with no gaps.
       tile.style.backgroundImage = `url("${IMAGE}")`;
       tile.style.backgroundSize = `${COLS * 100}% ${ROWS * 100}%`;
       tile.style.backgroundPosition = `${(pieceCol / (COLS - 1)) * 100}% ${(pieceRow / (ROWS - 1)) * 100}%`;
@@ -189,7 +192,7 @@ function stopTimer() {
 /*  Move logic                                                        */
 /* ------------------------------------------------------------------ */
 function moveTile(position) {
-  if (completed) return;
+  if (completed || animating) return;
 
   const emptyIndex = getEmptyIndex();
 
@@ -200,14 +203,43 @@ function moveTile(position) {
 
   if (!startedAt) startTimer();
 
-  // Swap the tile into the empty space.
-  [tiles[position], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[position]];
+  // Capture the tile's current screen position and the empty slot's position
+  // so we can animate the slide from one to the other.
+  const movingTile = board.children[position];
+  const emptyTile = board.children[emptyIndex];
+  if (!movingTile || !emptyTile) return;
 
-  moves += 1;
-  updateStats();
-  renderBoard();
+  const boardRect = board.getBoundingClientRect();
+  const movingRect = movingTile.getBoundingClientRect();
+  const emptyRect = emptyTile.getBoundingClientRect();
 
-  if (isSolved()) finishGame();
+  const fromX = movingRect.left - boardRect.left;
+  const fromY = movingRect.top - boardRect.top;
+  const toX = emptyRect.left - boardRect.left;
+  const toY = emptyRect.top - boardRect.top;
+
+  movingTile.style.setProperty("--tile-from", `translate(${fromX}px, ${fromY}px)`);
+  movingTile.style.setProperty("--tile-to", `translate(${toX}px, ${toY}px)`);
+  movingTile.classList.add("moving");
+
+  animating = true;
+
+  // Commit the state swap only after the slide animation completes, so the
+  // tile visually lands on the empty slot before the board re-renders.
+  setTimeout(() => {
+    movingTile.classList.remove("moving");
+    movingTile.style.removeProperty("--tile-from");
+    movingTile.style.removeProperty("--tile-to");
+
+    [tiles[position], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[position]];
+    moves += 1;
+    updateStats();
+    renderBoard();
+
+    animating = false;
+
+    if (isSolved()) finishGame();
+  }, 350);
 }
 
 /* ------------------------------------------------------------------ */
@@ -224,6 +256,13 @@ function finishGame() {
 
   if (status) status.textContent = "Congratulations! You completed the wedding photo puzzle.";
   if (board) board.classList.add("puzzle-solved");
+
+  // Surface the move count and completion time on the celebration panel.
+  const completeP = completePanel ? completePanel.querySelector("p") : null;
+  const timeText = timeDisplay ? timeDisplay.textContent : "00:00";
+  if (completeP) {
+    completeP.textContent = `Just like Rita and Tolu. — ${moves} moves · ${timeText}`;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -261,10 +300,10 @@ function handleBoardKeydown(event) {
   if (completed) return;
 
   const directionMap = {
-    ArrowUp: COLS,        // tile above empty slides down
-    ArrowDown: -COLS,     // tile below empty slides up
-    ArrowLeft: 1,         // tile left of empty slides right
-    ArrowRight: -1        // tile right of empty slides left
+    ArrowUp: -COLS,        // tile above empty slides down into it
+    ArrowDown: COLS,       // tile below empty slides up into it
+    ArrowLeft: -1,         // tile left of empty slides right into it
+    ArrowRight: 1          // tile right of empty slides left into it
   };
 
   const offset = directionMap[event.key];

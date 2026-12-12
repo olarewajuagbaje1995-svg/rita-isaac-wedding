@@ -7,7 +7,7 @@
  * pretend music is playing.
  */
 
-const AUDIO_SRC = "assets/audio/soundtrack.mp3";
+const AUDIO_SRC = "assets/audio/romantic-wedding-piano.mp3";
 
 let audioEl = null;
 let initialized = false;

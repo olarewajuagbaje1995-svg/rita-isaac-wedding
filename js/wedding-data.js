@@ -1,12 +1,12 @@
 /**
- * Wedding data configuration — RITA & ISAAC — THE ART OF FOREVER
+ * Wedding data configuration — RITA & TOLU — THE ART OF FOREVER
  *
  * Central configuration object. All website content is editable here without
  * searching through multiple HTML files.
  *
  * Source research:
  *   - The reference site (withjoy.com/rita-and-tolu) displays "Rita & Tolu".
- *   - This project's authoritative names are Rita Aruoriwo-Oghene and Isaac Tolulope (Rita & Isaac).
+ *   - This project's authoritative names are Rita Aruoriwo-Oghene and Tolulope (Rita & Tolu).
  *   - No personal relationship story, venue address, or ceremony time was published
  *     on the reference site. Rita's real story below was supplied directly by her.
  *   - No soundtrack was supplied; the music control stays hidden until a file
@@ -14,24 +14,31 @@
  */
 
 const weddingData = {
-  monogram: "R | I",
+  monogram: "R | T",
 
   couple: {
     bride: "Rita Aruoriwo-Oghene",
-    groom: "Isaac Tolulope",
-    display: "Rita & Isaac"
+    groom: "Tolulope",
+    display: "Rita & Tolu"
   },
 
   families: [
-    "The Families of Late Mr and Mrs Esomovie",
-    "Elder and Mrs Oyedele"
+    "Late Mr. Augustine and Mrs. Christianah Esomovie",
+    "Prince Samuel and Mrs. Adejoke Oyedele"
   ],
 
   date: "2027-01-23",
-  time: "13:00",
+  time: "11:00",
   timezone: "Africa/Lagos",
   dateDisplay: "Saturday, 23rd January, 2027",
-  timeDisplay: "1:00 PM",
+  timeDisplay: "11:00 AM",
+
+  schedule: [
+    { title: "White Wedding", time: "11:00 AM" },
+    { title: "Reception", time: "1:00 PM" }
+  ],
+
+  hashtag: "#RTLovestory2027",
 
   venue: {
     name: "AR EVENT PLACE",
@@ -47,6 +54,11 @@ const weddingData = {
     display: "0904 809 9590",
     whatsapp: "2349048099590"
   },
+
+  rsvpContacts: [
+    { label: "Gift Contact", phone: "0904 809 9590", whatsapp: "2349048099590" },
+    { label: "Tomiwa", phone: "0816 267 5466", whatsapp: "2348162675466" }
+  ],
 
   scripture: {
     text: "And above all these things put on love, which is the bond of perfection.",
@@ -81,7 +93,7 @@ const weddingData = {
         title: "2019 — The Beginning",
         year: "2019",
         body:
-          "I met Isaac in school when I was a 100-level student and he was serving " +
+          "I met Tolu in school when I was a 100-level student and he was serving " +
           "in my department as a corps member. Our first encounter was during our " +
           "departmental ID card collection — he wasn't particularly pleased because " +
           "some of us knew the departmental secretary, who skipped the queue for us. 😂",
@@ -122,7 +134,7 @@ const weddingData = {
         title: "2027 — Forever",
         year: "2027",
         body:
-          "On Saturday, 23rd January 2027, Rita and Isaac begin forever, surrounded " +
+          "On Saturday, 23rd January 2027, Rita and Tolu begin forever, surrounded " +
           "by the people they love most.",
         image: "assets/images/engagement-01.jpg"
       }
@@ -227,11 +239,17 @@ const weddingData = {
     ]
   },
 
-  // Programme — only the ceremony time is confirmed. Everything else is hidden.
+  // Programme — ceremony and reception confirmed for Saturday 23 January 2027.
   programme: [
     {
+      time: "11:00 AM",
+      title: "White Wedding",
+      location: "AR EVENT PLACE, Agbarho, Delta State",
+      confirmed: true
+    },
+    {
       time: "1:00 PM",
-      title: "Wedding Ceremony",
+      title: "Reception",
       location: "AR EVENT PLACE, Agbarho, Delta State",
       confirmed: true
     }
@@ -245,9 +263,9 @@ const weddingData = {
   rsvp: {
     phone: "2349048099590",
     acceptMessage:
-      "Hello Rita and Isaac! I am delighted to confirm my attendance at your wedding on Saturday, 23rd January 2027. Congratulations!",
+      "Hello Rita and Tolu! I am delighted to confirm my attendance at your wedding on Saturday, 23rd January 2027. Congratulations!",
     declineMessage:
-      "Hello Rita and Isaac. Thank you so much for the invitation. Unfortunately, I will be unable to attend your wedding. Wishing you a beautiful celebration and a lifetime of happiness."
+      "Hello Rita and Tolu. Thank you so much for the invitation. Unfortunately, I will be unable to attend your wedding. Wishing you a beautiful celebration and a lifetime of happiness."
   },
 
   // Google Maps destination (exact, from spec)
@@ -256,14 +274,14 @@ const weddingData = {
 
   // Calendar (.ics) event
   calendar: {
-    title: "Wedding Ceremony — Rita & Isaac",
+    title: "Wedding Ceremony — Rita & Tolu",
     description:
-      "Join us for the wedding ceremony of Rita Aruoriwo-Oghene and Isaac Tolulope.\nVenue: AR EVENT PLACE\nAlong Ewhere Road, before the Glass Church, Agbarho, Delta State, Nigeria.\nYour presence is our greatest gift.",
+      "Join us for the wedding ceremony of Rita Aruoriwo-Oghene and Tolulope.\nVenue: AR EVENT PLACE\nAlong Ewhere Road, before the Glass Church, Agbarho, Delta State, Nigeria.\nReception at 1:00 PM same venue.\nYour presence is our greatest gift.",
     location: "AR EVENT PLACE, Along Ewhere Road, before the Glass Church, Agbarho, Delta State, Nigeria",
-    start: "20270123T130000",
-    end: "20270123T150000",
+    start: "20270123T110000",
+    end: "20270123T130000",
     timezone: "Africa/Lagos",
-    uid: "rita-isaac-wedding-20270123@artofforever"
+    uid: "rita-tolu-wedding-20270123@artofforever"
   },
 
   source: "https://withjoy.com/rita-and-tolu"
@@ -274,8 +292,8 @@ const weddingData = {
 /* ------------------------------------------------------------------ */
 // Africa/Lagos observes WAT = UTC+1 year-round (no DST), so the explicit
 // offset below yields a stable UTC timestamp independent of visitor locale.
-// Ceremony: 2027-01-23 13:00 Lagos = 2027-01-23 12:00 UTC.
-// Duration: 2 hours (1 PM – 3 PM Nigeria time), matching calendar.js.
+// Ceremony: 2027-01-23 11:00 Lagos = 2027-01-23 10:00 UTC.
+// Duration: 2 hours (11 AM – 1 PM Nigeria time), matching calendar.js.
 const LAGOS_OFFSET_HOURS = 1;
 
 function lagosToUTC(dateStr, timeStr) {
@@ -292,12 +310,12 @@ export const weddingEndUTC = new Date(weddingStartUTC.getTime() + 2 * 60 * 60 * 
 /* ------------------------------------------------------------------ */
 // Africa/Lagos observes WAT = UTC+1 year-round (no DST), so the target
 // instant is stable regardless of the visitor's device timezone.
-// Ceremony: 2027-01-23 13:00 Lagos = 2027-01-23 12:00 UTC.
+// Ceremony: 2027-01-23 11:00 Lagos = 2027-01-23 10:00 UTC.
 // endUTC is a temporary end-of-day state boundary (23:00 UTC = 00:00
 // Lagos next day) used only to switch the after-wedding message. It is
 // NOT an advertised reception time.
 export const WEDDING_CONFIG = {
-  startUTC: Date.UTC(2027, 0, 23, 12, 0, 0),
+  startUTC: Date.UTC(2027, 0, 23, 10, 0, 0),
   endUTC: Date.UTC(2027, 0, 23, 23, 0, 0),
   timezone: "Africa/Lagos"
 };

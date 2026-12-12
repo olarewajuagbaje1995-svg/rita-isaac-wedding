@@ -19,6 +19,7 @@ import { weddingData } from "./wedding-data.js";
 import {
   ensureAudio,
   isAvailable,
+  isPlaying as audioIsPlaying,
   play as audioPlay,
   pause as audioPause,
   toggle as audioToggle,
@@ -69,10 +70,43 @@ function sealGlowOff() {
   waxSeal.classList.remove("glowing");
 }
 
+/* ------------------------------------------------------------------ */
+/*  Falling rose petals (envelope opening)                            */
+/* ------------------------------------------------------------------ */
+function spawnPetals() {
+  if (reducedMotion) return;
+  const container = document.getElementById("openingPetals");
+  if (!container) return;
+
+  const count = 14;
+  const petals = [];
+  for (let i = 0; i < count; i++) {
+    const petal = document.createElement("div");
+    petal.className = "petal-fall";
+    const size = Math.random() * 6 + 6; // 6–12 px
+    petal.style.width = size + "px";
+    petal.style.height = size + "px";
+    petal.style.left = Math.random() * 100 + "%";
+    petal.style.top = "0";
+    petal.style.setProperty("--petal-duration", (Math.random() * 2 + 2) + "s");
+    petal.style.setProperty("--petal-drift", (Math.random() * 40 - 20) + "vw");
+    petal.style.animationDelay = Math.random() * 1.5 + "s";
+    container.appendChild(petal);
+    petals.push(petal);
+  }
+  return petals;
+}
+
+function clearPetals() {
+  const container = document.getElementById("openingPetals");
+  if (container) container.innerHTML = "";
+}
+
 function endOpening() {
   // Fade the intro cover out, then remove it from the DOM so no
   // invisible overlay remains under the website.
   openingCover.classList.add("is-fading-out");
+  clearPetals();
 
   const finish = () => {
     if (opening) opening.remove();
@@ -117,6 +151,7 @@ function runOpeningSequence() {
   setTimeout(() => {
     envelopeFlap.classList.add("is-opening");
     envelopeBase.classList.add("is-settled");
+    spawnPetals();
   }, 900);
 
   // 3. Card rises (overlaps the flap opening).
@@ -134,6 +169,7 @@ function skipOpening() {
   if (openingCompleted) return;
   openingCompleted = true;
   sealGlowOff();
+  clearPetals();
   endOpening();
 }
 
@@ -371,11 +407,21 @@ async function initMusic() {
 
   audioSyncUI();
 
+  // Resume playback only if it was playing earlier in this session. There is
+  // no autoplay on the first load — browsers block it, and we respect that.
+  const wasPlaying = sessionStorage.getItem("wedding-music-playing") === "true";
+  if (wasPlaying) {
+    audioPlay().catch(() => {
+      // Autoplay still blocked; user can tap the control to start.
+    });
+  }
+
   musicBtn.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
     audioToggle();
     audioSyncUI();
+    sessionStorage.setItem("wedding-music-playing", String(audioIsPlaying()));
   });
 }
 

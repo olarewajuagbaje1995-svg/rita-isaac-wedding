@@ -432,6 +432,31 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Quiz celebration (perfect score)                                  */
+/* ------------------------------------------------------------------ */
+
+@keyframes quizPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.quiz-celebrate {
+  animation: quizPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes quizConfetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(40vh) rotate(720deg); opacity: 0; }
+}
+
+.quiz-confetti {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  animation: quizConfetti 1.2s ease-out forwards;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Reduced motion                                                    */
 /* ------------------------------------------------------------------ */
 

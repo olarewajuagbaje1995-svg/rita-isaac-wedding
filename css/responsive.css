@@ -88,7 +88,6 @@
 
   /* Hero */
   .hero-img { max-height: 78vh; }
-  .hero-content { bottom: 14%; }
 
   .hero-eyebrow { font-size: 0.9rem; }
   h1.hero-title { font-size: clamp(3rem, 5vw, 5rem); }
@@ -130,7 +129,7 @@
   /* Navigation desktop */
   .nav-menu-btn { display: none; }
   .nav-mobile { display: none !important; }
-  .nav-links { gap: 2.5rem; }
+  .nav-links { display: flex; gap: 2.5rem; flex-wrap: wrap; }
 }
 
 /* ---------- Large desktop ---------- */

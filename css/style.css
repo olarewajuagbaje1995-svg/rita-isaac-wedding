@@ -412,12 +412,13 @@
 }
 
 .hero-media {
-  position: absolute;
-  inset: 0;
+  position: static;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 1;
+  padding-top: 5rem; /* clear the fixed nav */
 }
 
 .hero-image {
@@ -428,27 +429,18 @@
 .hero-img {
   width: 100%;
   height: auto;
-  max-height: 64vh;
+  max-height: 55vh;
   object-fit: contain;
   display: block;
   margin: 0 auto;
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(17, 10, 14, 0.5) 0%, rgba(17, 10, 14, 0.35) 45%, rgba(17, 10, 14, 0.65) 100%);
-}
-
 .hero-content {
-  position: absolute;
+  position: static;
   z-index: 10;
-  bottom: 12%;
-  left: 50%;
-  transform: translateX(-50%);
   text-align: center;
   width: min(90%, 700px);
+  margin: 0 auto 2rem;
   padding: 0 var(--space-sm);
 }
 
@@ -1569,7 +1561,7 @@ h1.hero-title {
 }
 
 .nav-links {
-  display: flex;
+  display: none;
   gap: 2rem;
   align-items: center;
 }
@@ -1587,7 +1579,7 @@ h1.hero-title {
 .nav-links a:hover { color: var(--dusty-rose); }
 
 .nav-menu-btn {
-  display: none;
+  display: block;
   background: none;
   border: none;
   color: var(--dark-plum);
@@ -1740,4 +1732,245 @@ h1.hero-title {
 .qa-question:focus-visible {
   outline: 3px solid var(--champagne-gold);
   outline-offset: 2px;
+}
+
+/* ---------- Falling rose petals (envelope opening) ---------- */
+.petal-fall {
+  position: absolute;
+  pointer-events: none;
+  background: var(--dusty-rose);
+  border-radius: 60% 40% 55% 50% / 60% 50% 45% 55%;
+  opacity: 0.85;
+  animation: petalFall var(--petal-duration, 2.5s) ease-out forwards;
+}
+
+@keyframes petalFall {
+  0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(110vh) translateX(var(--petal-drift, 0)) rotate(360deg); opacity: 0; }
+}
+
+/* ---------- The Wedding Celebration section ---------- */
+.wedding-celebration-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.celebration-card {
+  background: var(--white);
+  border: 1px solid var(--rose-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.celebration-card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  color: var(--dark-plum);
+  margin: 0 0 0.5rem;
+}
+
+.celebration-card-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.contact-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.hashtag-block {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--deep-plum);
+  border-radius: var(--radius-lg);
+}
+
+.hashtag-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--champagne-gold);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.hashtag {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--dusty-rose);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Quiz game ---------- */
+.quiz-game {
+  max-width: 640px;
+  margin: 2rem auto 0;
+}
+
+.quiz-screen {
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.quiz-screen.hidden { display: none; }
+
+.quiz-header {
+  margin-bottom: 1.5rem;
+}
+
+.quiz-kicker {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.quiz-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  color: var(--dark-plum);
+  margin: 0 0 1rem;
+  line-height: 1.25;
+}
+
+.quiz-intro {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin: 0 0 2rem;
+}
+
+.quiz-progress-wrap {
+  width: 100%;
+  height: 8px;
+  background: rgba(183, 110, 121, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.quiz-progress-bar {
+  height: 100%;
+  background: var(--champagne-gold);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.quiz-question-text {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  color: var(--text-dark);
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border: 1.5px solid var(--rose-light);
+  border-radius: var(--radius-md);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-align: left;
+}
+
+.quiz-choice:hover {
+  border-color: var(--champagne-gold);
+  background: rgba(214, 183, 122, 0.05);
+}
+
+.quiz-choice.correct {
+  border-color: var(--champagne-gold);
+  background: rgba(214, 183, 122, 0.15);
+  color: var(--dark-plum);
+}
+
+.quiz-choice.wrong {
+  border-color: rgba(104, 30, 53, 0.3);
+  background: rgba(104, 30, 53, 0.08);
+}
+
+.quiz-feedback {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: var(--text-muted);
+  margin-top: 1rem;
+  min-height: 1.4rem;
+}
+
+.quiz-feedback.correct { color: var(--champagne-gold); font-weight: 600; }
+.quiz-feedback.wrong { color: var(--burgundy); font-weight: 600; }
+
+#quizNextBtn { margin-top: 1rem; }
+
+.quiz-score {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  color: var(--champagne-gold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin: 0.5rem 0;
+}
+
+.quiz-result-message {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-celebrate {
+  display: inline-block;
+}
+
+@media (min-width: 431px) {
+  .wedding-celebration-grid { grid-template-columns: repeat(2, 1fr); }
+  .quiz-options { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1025px) {
+  .wedding-celebration-grid { grid-template-columns: repeat(4, 1fr); }
+  .quiz-options { grid-template-columns: repeat(2, 1fr); }
 }

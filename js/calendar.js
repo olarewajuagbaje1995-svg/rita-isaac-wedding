@@ -1,10 +1,10 @@
 /**
- * calendar.js — RITA & ISAAC — THE ART OF FOREVER
+ * calendar.js — RITA & TOLU — THE ART OF FOREVER
  * "Add to my calendar" — generates and downloads an .ics file.
  *
  * Times are stored in UTC (Z) so the event does not shift to an incorrect
  * date on devices in other timezones.
- *   Wedding: 2027-01-23, 13:00 Africa/Lagos (UTC+1, no DST) => 12:00 UTC.
+ *   Wedding: 2027-01-23, 11:00 Africa/Lagos (UTC+1, no DST) => 10:00 UTC.
  */
 
 import { weddingData, weddingStartUTC, weddingEndUTC } from "./wedding-data.js";
@@ -50,7 +50,7 @@ function buildIcs() {
   const c = weddingData.calendar;
   const now = new Date();
 
-  // Wedding: 13:00 Africa/Lagos (UTC+1, no DST) = 12:00 UTC on 2027-01-23.
+  // Wedding: 11:00 Africa/Lagos (UTC+1, no DST) = 10:00 UTC on 2027-01-23.
   // Derived from wedding-data.js (single source of truth) so the .ics always
   // matches the configured wedding date/time. Stored as UTC (Z) so the event
   // never shifts across timezones.
@@ -64,7 +64,7 @@ function buildIcs() {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Rita & Isaac//The Art of Forever//EN",
+    "PRODID:-//Rita & Tolu//The Art of Forever//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
@@ -78,7 +78,7 @@ function buildIcs() {
     "BEGIN:VALARM",
     "TRIGGER:-PT60M",
     "ACTION:DISPLAY",
-    "DESCRIPTION:Reminder: Wedding ceremony of Rita & Isaac starting soon",
+    "DESCRIPTION:Reminder: Wedding ceremony of Rita & Tolu starting soon",
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR"
@@ -96,7 +96,7 @@ function downloadIcs() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "rita-isaac-wedding-2027-01-23.ics";
+  link.download = "rita-tolu-wedding-2027-01-23.ics";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
