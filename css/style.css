@@ -1322,6 +1322,34 @@ h1.hero-title {
   display: block;
 }
 
+/* Pair 3 face: wedding-themed hashtag design (no image asset required). */
+.memory-card-hashtag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--deep-plum);
+  text-align: center;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.hashtag-mark {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: var(--champagne-gold);
+  line-height: 1;
+}
+
+.hashtag-text {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  margin-top: 0.35rem;
+  color: var(--burgundy);
+}
+
 .memory-controls {
   display: flex;
   justify-content: center;

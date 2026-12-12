@@ -86,14 +86,14 @@ const QUESTIONS = [
   {
     question: "When do Rita and Tolu begin forever?",
     options: [
-      "Saturday, 23rd January 2027",
+      "Saturday, 27th February 2027",
       "Sunday, 24th January 2027",
       "Friday, 22nd January 2027",
       "Saturday, 30th January 2027"
     ],
     correct: 0,
     explanation:
-      "On Saturday, 23rd January 2027, Rita and Tolu begin forever."
+      "On Saturday, 27th February 2027, Rita and Tolu begin forever."
   }
 ];
 

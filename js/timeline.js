@@ -4,7 +4,7 @@
  * relationship facts:
  *   - 2019: Rita and Tolu became friends.
  *   - 2023: They started dating.
- *   - 23 January 2027: Their wedding.
+ *   - 27 February 2027: Their wedding.
  * No additional dates or relationship events are invented.
  */
 
@@ -35,7 +35,7 @@ const MILESTONES = [
     id: "wedding",
     year: "2027",
     title: "Wedding day",
-    text: "Their wedding on Saturday, 23 January 2027."
+    text: "Their wedding on Saturday, 27 February 2027."
   }
 ];
 
@@ -325,9 +325,9 @@ const COMPLETE_PROMPTS = [
     detail: "They officially began dating in 2023."
   },
   {
-    text: "Their wedding was on Saturday, 23 January ____.",
+    text: "Their wedding was on Saturday, 27 February ____.",
     answer: "2027",
-    detail: "Their wedding on Saturday, 23 January 2027."
+    detail: "Their wedding on Saturday, 27 February 2027."
   }
 ];
 

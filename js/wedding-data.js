@@ -18,7 +18,7 @@ const weddingData = {
 
   couple: {
     bride: "Rita Aruoriwo-Oghene",
-    groom: "Tolulope",
+    groom: "Tolulope Issac",
     display: "Rita & Tolu"
   },
 
@@ -27,10 +27,10 @@ const weddingData = {
     "Prince Samuel and Mrs. Adejoke Oyedele"
   ],
 
-  date: "2027-01-23",
+  date: "2027-02-27",
   time: "11:00",
   timezone: "Africa/Lagos",
-  dateDisplay: "Saturday, 23rd January, 2027",
+  dateDisplay: "Saturday, 27th February, 2027",
   timeDisplay: "11:00 AM",
 
   schedule: [
@@ -134,7 +134,7 @@ const weddingData = {
         title: "2027 — Forever",
         year: "2027",
         body:
-          "On Saturday, 23rd January 2027, Rita and Tolu begin forever, surrounded " +
+          "On Saturday, 27th February 2027, Rita and Tolu begin forever, surrounded " +
           "by the people they love most.",
         image: "assets/images/engagement-01.jpg"
       }
@@ -239,7 +239,7 @@ const weddingData = {
     ]
   },
 
-  // Programme — ceremony and reception confirmed for Saturday 23 January 2027.
+  // Programme — ceremony and reception confirmed for Saturday 27 February 2027.
   programme: [
     {
       time: "11:00 AM",
@@ -263,7 +263,7 @@ const weddingData = {
   rsvp: {
     phone: "2349048099590",
     acceptMessage:
-      "Hello Rita and Tolu! I am delighted to confirm my attendance at your wedding on Saturday, 23rd January 2027. Congratulations!",
+      "Hello Rita and Tolu! I am delighted to confirm my attendance at your wedding on Saturday, 27th February 2027. Congratulations!",
     declineMessage:
       "Hello Rita and Tolu. Thank you so much for the invitation. Unfortunately, I will be unable to attend your wedding. Wishing you a beautiful celebration and a lifetime of happiness."
   },
@@ -276,12 +276,12 @@ const weddingData = {
   calendar: {
     title: "Wedding Ceremony — Rita & Tolu",
     description:
-      "Join us for the wedding ceremony of Rita Aruoriwo-Oghene and Tolulope.\nVenue: AR EVENT PLACE\nAlong Ewhere Road, before the Glass Church, Agbarho, Delta State, Nigeria.\nReception at 1:00 PM same venue.\nYour presence is our greatest gift.",
+      "Join us for the wedding ceremony of Rita Aruoriwo-Oghene and Tolulope Issac.\nVenue: AR EVENT PLACE\nAlong Ewhere Road, before the Glass Church, Agbarho, Delta State, Nigeria.\nReception at 1:00 PM same venue.\nYour presence is our greatest gift.",
     location: "AR EVENT PLACE, Along Ewhere Road, before the Glass Church, Agbarho, Delta State, Nigeria",
-    start: "20270123T110000",
-    end: "20270123T130000",
+    start: "20270227T110000",
+    end: "20270227T130000",
     timezone: "Africa/Lagos",
-    uid: "rita-tolu-wedding-20270123@artofforever"
+    uid: "rita-tolu-wedding-20270227@artofforever"
   },
 
   source: "https://withjoy.com/rita-and-tolu"
@@ -292,7 +292,7 @@ const weddingData = {
 /* ------------------------------------------------------------------ */
 // Africa/Lagos observes WAT = UTC+1 year-round (no DST), so the explicit
 // offset below yields a stable UTC timestamp independent of visitor locale.
-// Ceremony: 2027-01-23 11:00 Lagos = 2027-01-23 10:00 UTC.
+// Ceremony: 2027-02-27 11:00 Lagos = 2027-02-27 10:00 UTC.
 // Duration: 2 hours (11 AM – 1 PM Nigeria time), matching calendar.js.
 const LAGOS_OFFSET_HOURS = 1;
 
@@ -310,13 +310,13 @@ export const weddingEndUTC = new Date(weddingStartUTC.getTime() + 2 * 60 * 60 * 
 /* ------------------------------------------------------------------ */
 // Africa/Lagos observes WAT = UTC+1 year-round (no DST), so the target
 // instant is stable regardless of the visitor's device timezone.
-// Ceremony: 2027-01-23 11:00 Lagos = 2027-01-23 10:00 UTC.
+// Ceremony: 2027-02-27 11:00 Lagos = 2027-02-27 10:00 UTC.
 // endUTC is a temporary end-of-day state boundary (23:00 UTC = 00:00
 // Lagos next day) used only to switch the after-wedding message. It is
 // NOT an advertised reception time.
 export const WEDDING_CONFIG = {
-  startUTC: Date.UTC(2027, 0, 23, 10, 0, 0),
-  endUTC: Date.UTC(2027, 0, 23, 23, 0, 0),
+  startUTC: Date.UTC(2027, 1, 27, 10, 0, 0),
+  endUTC: Date.UTC(2027, 1, 27, 23, 0, 0),
   timezone: "Africa/Lagos"
 };
 

@@ -1,10 +1,10 @@
 /**
  * countdown.js — RITA & TOLU — THE ART OF FOREVER
- * Timezone-aware countdown to Saturday, 23 January 2027, 11:00 AM Africa/Lagos.
+ * Timezone-aware countdown to Saturday, 27 February 2027, 11:00 AM Africa/Lagos.
  *
  * Uses WEDDING_CONFIG from wedding-data.js as the single source of truth:
- *   startUTC: 2027-01-23 10:00 UTC (= 11:00 Lagos, UTC+1, no DST)
- *   endUTC:   2027-01-23 23:00 UTC (end-of-day boundary for the after-wedding message;
+ *   startUTC: 2027-02-27 10:00 UTC (= 11:00 Lagos, UTC+1, no DST)
+ *   endUTC:   2027-02-27 23:00 UTC (end-of-day boundary for the after-wedding message;
  *             NOT an advertised reception time)
  *
  * Africa/Lagos observes WAT = UTC+1 year-round with no DST, so the target

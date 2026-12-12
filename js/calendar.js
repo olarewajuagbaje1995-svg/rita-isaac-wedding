@@ -4,7 +4,7 @@
  *
  * Times are stored in UTC (Z) so the event does not shift to an incorrect
  * date on devices in other timezones.
- *   Wedding: 2027-01-23, 11:00 Africa/Lagos (UTC+1, no DST) => 10:00 UTC.
+ *   Wedding: 2027-02-27, 11:00 Africa/Lagos (UTC+1, no DST) => 10:00 UTC.
  */
 
 import { weddingData, weddingStartUTC, weddingEndUTC } from "./wedding-data.js";
@@ -50,7 +50,7 @@ function buildIcs() {
   const c = weddingData.calendar;
   const now = new Date();
 
-  // Wedding: 11:00 Africa/Lagos (UTC+1, no DST) = 10:00 UTC on 2027-01-23.
+  // Wedding: 11:00 Africa/Lagos (UTC+1, no DST) = 10:00 UTC on 2027-02-27.
   // Derived from wedding-data.js (single source of truth) so the .ics always
   // matches the configured wedding date/time. Stored as UTC (Z) so the event
   // never shifts across timezones.
@@ -96,7 +96,7 @@ function downloadIcs() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "rita-tolu-wedding-2027-01-23.ics";
+  link.download = "rita-tolu-wedding-2027-02-27.ics";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -104,9 +104,9 @@ function downloadIcs() {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Calendar grid (January 2027)                                      */
+/*  Calendar grid (February 2027)                                      */
 /* ------------------------------------------------------------------ */
-// January 2027 begins on a Friday (2027-01-01 = Friday). The 23rd is a
+// February 2027 begins on a Monday (2027-02-01 = Monday). The 27th is a
 // Saturday — the wedding day. We render a Sun–Sat grid with the wedding
 // day highlighted and padding days from adjacent months dimmed.
 function renderCalendarGrid() {
@@ -116,11 +116,11 @@ function renderCalendarGrid() {
   calendarWeekdays.innerHTML = weekdays.map((day) => `<th scope="col">${day}</th>`).join("");
 
   const year = 2027;
-  const monthIndex = 0; // January
+  const monthIndex = 1; // February
   const firstDay = new Date(Date.UTC(year, monthIndex, 1));
   const startOffset = firstDay.getUTCDay(); // 0 = Sunday
-  const daysInMonth = 31;
-  const weddingDay = 23;
+  const daysInMonth = 28;
+  const weddingDay = 27;
 
   let date = 1;
   const rows = [];

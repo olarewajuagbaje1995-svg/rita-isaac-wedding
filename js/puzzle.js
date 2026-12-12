@@ -199,17 +199,15 @@ function renderBoard() {
   }
 
   // Position 12 — empty movement space centred below the board.
-  const tileValue = tiles[EMPTY];
-  const isEmpty = tileValue === EMPTY;
+  // It ALWAYS renders as the empty movement space and NEVER as an image tile,
+  // per spec: the 13th position is only an empty sliding space, never a
+  // photograph tile. The grid cells 0-11 carry the photograph tiles (one of
+  // which is blank during play); position 12 stays empty for the whole game.
   const tile = document.createElement("button");
   tile.type = "button";
-  tile.className = `puzzle-tile puzzle-movement${isEmpty ? " puzzle-empty" : ""}`;
+  tile.className = "puzzle-tile puzzle-movement puzzle-empty";
   tile.dataset.position = EMPTY;
-  if (isEmpty) {
-    styleEmptyTile(tile);
-  } else {
-    styleImageTile(tile, tileValue);
-  }
+  styleEmptyTile(tile);
   movementContainer.appendChild(tile);
 }
 

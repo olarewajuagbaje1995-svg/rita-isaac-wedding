@@ -2,12 +2,15 @@
  * memory.js — RITA & TOLU — THE ART OF FOREVER
  * Memory match game: find the matching pairs of Rita & Tolu.
  *
- * Uses only the approved couple photographs. Each photograph forms one
- * matching pair. Cards flip on click/tap or Enter/Space. Two flipped cards
- * are compared: matches stay face-up, mismatches flip back after a short
- * delay. Moves, pairs found and a timer are tracked.
+ * Three matching identities (six cards):
+ *   1. An approved photograph of Rita & Tolu.
+ *   2. A different approved photograph of Rita & Tolu.
+ *   3. A wedding-themed design displaying #RTLovestory2027.
+ *
+ * Every unmatched card shares the identical card-back design
+ * (deep burgundy, champagne-gold R | T monogram, dusty-rose and
+ * champagne-gold borders). Revealed faces always show visible content.
  */
-
 import { weddingData } from "./wedding-data.js";
 
 /* ------------------------------------------------------------------ */
@@ -24,30 +27,30 @@ const playAgainBtn = document.getElementById("memory-play-again");
 const completePanel = document.getElementById("memory-complete");
 
 /* ------------------------------------------------------------------ */
-/*  Configuration — approved couple photographs only                  */
+/*  Configuration — three matching identities                         */
 /* ------------------------------------------------------------------ */
-// Each photograph is used for exactly one matching pair.
-const IMAGE_SRC = [
+// Pair 1 & 2: approved couple photographs. Pair 3: hashtag design.
+const PHOTO_PAIRS = [
   weddingData.images.couplePortrait01 || "assets/images/couple-portrait-01.jpg",
-  weddingData.images.couplePortrait02 || "assets/images/couple-portrait-02.jpg",
-  weddingData.images.engagement01 || "assets/images/engagement-01.jpg",
-  weddingData.images.hero || "assets/images/hero-couple.jpg"
+  weddingData.images.couplePortrait02 || "assets/images/couple-portrait-02.jpg"
 ];
 
-const PAIRS = IMAGE_SRC.length; // 4 pairs
-const TOTAL = PAIRS * 2;        // 8 cards
+const HASHTAG_ID = "hashtag";
+const PAIRS = 3; // three matching identities
+const TOTAL = PAIRS * 2; // six cards
 
 /* ------------------------------------------------------------------ */
 /*  State                                                             */
 /* ------------------------------------------------------------------ */
-let cards = []; // { id, image, flipped, matched }
+// { id, image, flipped, matched } — image is a photo URL or "hashtag".
+let cards = [];
 let moves = 0;
 let pairsFound = 0;
 let startedAt = null;
 let timerInterval = null;
 let completed = false;
 let locked = false; // locks input while mismatched cards flip back
-let firstCardId = null; // image id of the first flipped card
+let firstCardId = null; // identity of the first flipped card
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                           */
@@ -95,6 +98,24 @@ function stopTimer() {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Card face markup                                                  */
+/* ------------------------------------------------------------------ */
+function cardFaceImage(card) {
+  return `
+    <img src="${card.image}" alt="Rita &amp; Tolu" loading="lazy" />
+  `;
+}
+
+function cardFaceHashtag() {
+  return `
+    <div class="memory-card-hashtag">
+      <span class="hashtag-mark">#</span>
+      <span class="hashtag-text">RTLovestory2027</span>
+    </div>
+  `;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Render board                                                      */
 /* ------------------------------------------------------------------ */
 function renderBoard() {
@@ -105,7 +126,7 @@ function renderBoard() {
     wrapper.type = "button";
     wrapper.className = "memory-card";
     wrapper.dataset.index = index;
-    wrapper.dataset.imageId = card.image;
+    wrapper.dataset.identity = card.id;
     wrapper.setAttribute("role", "button");
     wrapper.setAttribute("aria-label", `Card ${index + 1}`);
     wrapper.tabIndex = card.matched ? -1 : 0;
@@ -117,11 +138,13 @@ function renderBoard() {
       wrapper.classList.add("matched");
     }
 
+    const face = card.image === HASHTAG_ID ? cardFaceHashtag() : cardFaceImage(card);
+
     wrapper.innerHTML = `
       <div class="memory-card-inner">
         <div class="memory-card-face memory-card-back"></div>
         <div class="memory-card-face memory-card-front">
-          <img src="${card.image}" alt="Rita &amp; Tolu" loading="lazy" />
+          ${face}
         </div>
       </div>
     `;
@@ -142,7 +165,11 @@ function renderBoard() {
 /*  Game logic                                                        */
 /* ------------------------------------------------------------------ */
 function initGame() {
-  const pairs = IMAGE_SRC.map((image, index) => ({ id: index, image }));
+  const pairs = [
+    { id: 0, image: PHOTO_PAIRS[0] },
+    { id: 1, image: PHOTO_PAIRS[1] },
+    { id: 2, image: HASHTAG_ID }
+  ];
   const deck = [...pairs, ...pairs];
   cards = shuffle(deck).map((card) => ({ ...card, flipped: false, matched: false }));
 
@@ -176,16 +203,16 @@ function flipCard(index) {
   renderBoard();
 
   if (!firstCardId) {
-    // First card of the pair — remember its image id.
+    // First card of the pair — remember its identity.
     firstCardId = card.id;
   } else {
-    // Second card — compare image ids.
+    // Second card — compare identities.
     moves += 1;
     updateStats();
     locked = true;
 
     if (card.id === firstCardId) {
-      // Match — both cards of this image stay face-up.
+      // Match — both cards of this identity stay face-up.
       pairsFound += 1;
       cards.forEach((c) => {
         if (c.id === firstCardId && !c.matched) c.matched = true;

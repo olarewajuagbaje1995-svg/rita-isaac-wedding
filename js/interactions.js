@@ -52,6 +52,37 @@ function initInteractions() {
   setExpanded(false);
 
   initRsvpLinks();
+  initHashtagCopy();
+}
+
+/* ------------------------------------------------------------------ */
+/*  Copy hashtag to clipboard                                         */
+/* ------------------------------------------------------------------ */
+function initHashtagCopy() {
+  const copyBtn = document.getElementById("copyHashtag");
+  const closeCopyBtn = document.getElementById("copyClosingHashtag");
+
+  const copyText = (text) => {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return Promise.reject(new Error("clipboard unavailable"));
+    return navigator.clipboard.writeText(text);
+  };
+
+  const setup = (btn, hashtagEl) => {
+    if (!btn || !hashtagEl) return;
+    btn.addEventListener("click", () => {
+      const text = hashtagEl.textContent || hashtagEl.value || "";
+      copyText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1400);
+      });
+    });
+  };
+
+  setup(copyBtn, document.getElementById("hashtag"));
+  setup(closeCopyBtn, document.getElementById("closingHashtag"));
 }
 
 initInteractions();
