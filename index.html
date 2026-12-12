@@ -385,6 +385,41 @@
   </section>
 
   <!-- ================================================================ -->
+  <!-- GAMES HUB — "A LITTLE FUN FOR OUR GUESTS"                        -->
+  <!-- ================================================================ -->
+  <section id="games-hub" class="games-hub bg-ivory">
+    <div class="container">
+      <div class="section-head reveal" data-reveal="up">
+        <span class="kicker">A little fun for our guests</span>
+        <h2>Before you celebrate with us</h2>
+        <p class="sub">Let's see how well you know our story — and put us back together.</p>
+      </div>
+
+      <div class="games-grid">
+        <a href="#puzzle" class="game-card reveal" data-reveal="up">
+          <span class="game-number">01</span>
+          <h3>Photo Puzzle</h3>
+          <p>Arrange the pieces of our photograph.</p>
+        </a>
+        <a href="#memory-match" class="game-card reveal" data-reveal="up">
+          <span class="game-number">02</span>
+          <h3>Memory Match</h3>
+          <p>Find the matching pairs of us.</p>
+        </a>
+        <a href="#love-timeline" class="game-card reveal" data-reveal="up">
+          <span class="game-number">03</span>
+          <h3>Love Story Timeline</h3>
+          <p>Arrange our story in order.</p>
+        </a>
+        <a href="#quiz" class="game-card reveal" data-reveal="up">
+          <span class="game-number">04</span>
+          <h3>How Well Do You Know Rita &amp; Tolu?</h3>
+          <p>Answer 8 questions about our story.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. INTERACTIVE PHOTO PUZZLE                                      -->
   <!-- ================================================================ -->
   <section id="puzzle" class="puzzle-section bg-rose-pale">
@@ -400,6 +435,18 @@
           <span class="eyebrow">A little game of love</span>
           <h2>Put the pieces together</h2>
           <p>A little puzzle for you. Can you bring our picture together?</p>
+        </div>
+
+        <div class="puzzle-reference reveal" data-reveal="up">
+          <div class="reference-frame">
+            <img
+              src="assets/images/couple-portrait-01.jpg"
+              alt="Rita &amp; Tolu — reference photograph"
+              class="reference-img"
+              loading="eager"
+            />
+          </div>
+          <p class="reference-caption">Study the photograph, then arrange the pieces below.</p>
         </div>
 
         <div
@@ -426,7 +473,7 @@
           </button>
         </div>
 
-        <p id="puzzle-status" aria-live="polite">Tap a tile beside the empty space to move it.</p>
+        <p id="puzzle-status" aria-live="polite">The empty space is the movement space — tap a tile beside it to slide it into place.</p>
 
         <div id="puzzle-complete" class="puzzle-complete" hidden>
           <span class="puzzle-complete-script">Beautifully done!</span>
@@ -435,6 +482,85 @@
           <button id="puzzle-play-again" type="button" class="btn btn-outline btn-sm">
             Play again
           </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- GAME: MEMORY MATCH — "FIND OUR PAIRS"                            -->
+  <!-- ================================================================ -->
+  <section id="memory-match" class="memory-section bg-plum-dark overflow-hidden">
+    <div class="container">
+      <div class="section-head reveal" data-reveal="up">
+        <span class="kicker">A little fun for our guests</span>
+        <h2>Memory Match — Find Our Pairs</h2>
+        <p class="sub">Turn over the cards and find the matching pairs of Rita &amp; Tolu.</p>
+      </div>
+
+      <div class="memory-layout">
+        <div class="memory-stats reveal" data-reveal="up">
+          <div class="memory-stat">
+            <span>Moves</span>
+            <strong id="memory-moves">0</strong>
+          </div>
+          <div class="memory-stat">
+            <span>Pairs</span>
+            <strong id="memory-pairs">0</strong>
+          </div>
+          <div class="memory-stat">
+            <span>Time</span>
+            <strong id="memory-time">00:00</strong>
+          </div>
+        </div>
+
+        <div class="memory-board" id="memory-board" role="grid" aria-label="Memory match cards"></div>
+
+        <div class="memory-controls">
+          <button id="memory-shuffle" type="button" class="btn btn-outline btn-sm">Shuffle</button>
+          <button id="memory-restart" type="button" class="btn btn-fill btn-sm">Restart</button>
+        </div>
+
+        <p id="memory-status" aria-live="polite">Find all matching pairs.</p>
+
+        <div id="memory-complete" class="memory-complete" hidden>
+          <span class="memory-complete-script">Wonderful!</span>
+          <h3>You found every pair.</h3>
+          <p>Just like Rita and Tolu.</p>
+          <button id="memory-play-again" type="button" class="btn btn-outline btn-sm">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!-- GAME: LOVE STORY TIMELINE                                        -->
+  <!-- ================================================================ -->
+  <section id="love-timeline" class="timeline-section bg-rose-pale">
+    <div class="container">
+      <div class="section-head reveal" data-reveal="up">
+        <span class="kicker">A little fun for our guests</span>
+        <h2>Love Story Timeline</h2>
+        <p class="sub">Arrange our story milestones in the correct order.</p>
+      </div>
+
+      <div class="timeline-layout">
+        <div class="timeline-intro reveal" data-reveal="up">
+          <p>Drag or tap the milestones below to place them in chronological order, then check your answer.</p>
+        </div>
+
+        <div class="timeline-list" id="timeline-list" role="listbox" aria-label="Story milestones"></div>
+
+        <div class="timeline-controls">
+          <button id="timeline-check" type="button" class="btn btn-fill btn-sm">Check Answer</button>
+          <button id="timeline-restart" type="button" class="btn btn-outline btn-sm">Restart</button>
+        </div>
+
+        <p id="timeline-status" aria-live="polite">Arrange the milestones in order.</p>
+
+        <div id="timeline-result" class="timeline-result" hidden>
+          <h3 id="timeline-result-title"></h3>
+          <p id="timeline-result-message"></p>
         </div>
       </div>
     </div>
@@ -668,6 +794,8 @@
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/countdown.js"></script>
   <script type="module" src="js/puzzle.js"></script>
+  <script type="module" src="js/memory.js"></script>
+  <script type="module" src="js/timeline.js"></script>
   <script type="module" src="js/gallery.js"></script>
   <script type="module" src="js/calendar.js"></script>
   <script type="module" src="js/audio.js"></script>
