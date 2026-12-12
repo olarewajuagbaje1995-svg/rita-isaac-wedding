@@ -929,9 +929,8 @@ h1.hero-title {
 
 .photo-puzzle {
   display: grid;
-  grid-template-columns: 3fr 1fr;   /* 3 x 4 photograph board + side movement slot */
+  grid-template-columns: 1fr;
   grid-template-rows: 1fr;
-  gap: 3px;
   width: min(100%, 320px);
   aspect-ratio: 1 / 1;
   margin: 0 auto;
@@ -948,17 +947,6 @@ h1.hero-title {
   border-radius: var(--radius-sm);
   width: 100%;
   height: 100%;
-}
-
-/* The 13th position: the empty movement slot at the side of the board. */
-.puzzle-empty-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.photo-puzzle.is-solved #puzzle-empty-slot {
-  display: none; /* hide the side slot — the complete photograph shows */
 }
 
 .puzzle-tile {

@@ -1,16 +1,15 @@
 /**
  * puzzle.js — RITA & TOLU — THE ART OF FOREVER
- * Playable sliding photo puzzle: 12 photograph tiles in the original 3 x 4
- * board, plus 1 empty movement space (13 positions total) positioned at the
- * right-hand side of the board, vertically centred between the second and
- * third rows. The empty space is a genuine movable slot: it starts at the
- * side, changes location as tiles slide into it, and can move through the
- * connected layout back to the side or anywhere on the board.
+ * Playable sliding photo puzzle: 11 photograph tiles plus 1 empty movement
+ * space in the original 3 x 4 board (12 positions total). The empty space is
+ * a genuine movable slot inside the board: it starts at the bottom-right
+ * corner and changes location as tiles slide into it through legal adjacent
+ * moves only.
  *
- * The photograph is divided into exactly 12 sections (3 x 4). Shuffling uses
- * only legal moves from the solved state, so every generated puzzle is
- * solvable. When solved, the empty slot is hidden and the complete 3 x 4
- * photograph shows.
+ * The photograph is divided into exactly 12 sections (3 x 4). During play one
+ * section is hidden (the empty space); when solved, all 12 sections show and
+ * the complete photograph appears. Shuffling uses only legal moves from the
+ * solved state, so every generated puzzle is solvable.
  */
 
 import { weddingData } from "./wedding-data.js";
@@ -20,7 +19,6 @@ import { weddingData } from "./wedding-data.js";
 /* ------------------------------------------------------------------ */
 const board = document.getElementById("photo-puzzle");
 const blockContainer = document.getElementById("puzzle-block");
-const emptySlot = document.getElementById("puzzle-empty-slot");
 const movesDisplay = document.getElementById("puzzle-moves");
 const timeDisplay = document.getElementById("puzzle-time");
 const status = document.getElementById("puzzle-status");
@@ -31,13 +29,11 @@ const completePanel = document.getElementById("puzzle-complete");
 /* ------------------------------------------------------------------ */
 /*  Configuration                                                     */
 /* ------------------------------------------------------------------ */
-// 3 columns x 4 rows = 12 photograph slots in the board; the 13th position
-// is the empty movement slot at the right-hand side of the board.
+// 3 columns x 4 rows = 12 positions: 11 photograph tiles + 1 empty space.
 const ROWS = 4;
 const COLS = 3;
-const GRID = ROWS * COLS;      // 12 photograph positions
-const EMPTY = GRID;            // index 12 — empty movement slot (at the side)
-const TOTAL = GRID + 1;        // 13 positions
+const TOTAL = ROWS * COLS; // 12 positions
+const EMPTY = 12; // sentinel value marking the position that holds the empty space
 
 const IMAGE =
   (weddingData && weddingData.images && weddingData.images.couplePortrait01) ||
@@ -46,25 +42,19 @@ const IMAGE =
 /* ------------------------------------------------------------------ */
 /*  Movement graph                                                    */
 /* ------------------------------------------------------------------ */
-// Orthogonal adjacency inside the 3 x 4 board (no wrapping). The side slot
-// (index 12) sits at the right of the board, vertically centred between the
-// second and third rows, so it neighbours the right-edge tiles of those two
-// rows (indices 5 and 8). Tiles 5 and 8 in turn neighbour the side slot.
+// Orthogonal adjacency inside the 3 x 4 board (no wrapping, no side slot).
 function buildAdjacency() {
   const adj = Array.from({ length: TOTAL }, () => []);
   const at = (row, col) => row * COLS + col;
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const i = at(r, c);
-      if (r > 0) adj[i].push(at(r - 1, c));          // up
-      if (r < ROWS - 1) adj[i].push(at(r + 1, c));   // down
-      if (c > 0) adj[i].push(at(r, c - 1));          // left
-      if (c < COLS - 1) adj[i].push(at(r, c + 1));   // right
+      if (r > 0) adj[i].push(at(r - 1, c));
+      if (r < ROWS - 1) adj[i].push(at(r + 1, c));
+      if (c > 0) adj[i].push(at(r, c - 1));
+      if (c < COLS - 1) adj[i].push(at(r, c + 1));
     }
   }
-  adj[12].push(5, 8); // side slot <-> right-edge tiles of rows 1 and 2
-  adj[5].push(12);
-  adj[8].push(12);
   return adj;
 }
 
@@ -87,8 +77,10 @@ let animating = false;
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                           */
 /* ------------------------------------------------------------------ */
-function isSolved() {
-  return tiles.every((value, index) => value === index);
+// Solved state: positions 0..10 hold their own piece and the last position
+// (bottom-right) holds the empty space.
+function isSolved(arr = tiles) {
+  return arr.every((value, index) => (index === TOTAL - 1 ? value === EMPTY : value === index));
 }
 
 function getEmptyIndex() {
@@ -130,12 +122,12 @@ function stopTimer() {
 /* ------------------------------------------------------------------ */
 /*  Solvable shuffle                                                  */
 /* ------------------------------------------------------------------ */
-// Walk the empty slot through legal moves from the solved state. Every
-// resulting arrangement is reachable, hence solvable. The walk ends with the
-// empty slot back at the side of the board (position 12).
+// Walk the empty space through legal moves from the solved state. Every
+// resulting arrangement is reachable, hence solvable.
 function shuffleBoard() {
   const shuffled = Array.from({ length: TOTAL }, (_, index) => index);
-  let emptyIndex = EMPTY;
+  shuffled[TOTAL - 1] = EMPTY; // solved state: empty space at bottom-right
+  let emptyIndex = TOTAL - 1;
   let previousEmpty = -1;
 
   for (let i = 0; i < 300; i++) {
@@ -148,17 +140,8 @@ function shuffleBoard() {
     emptyIndex = selected;
   }
 
-  // Return the empty slot to the side of the board using only legal moves,
-  // keeping the arrangement solvable.
-  while (emptyIndex !== EMPTY) {
-    const choices = ADJ[emptyIndex].slice();
-    const selected = choices[Math.floor(Math.random() * choices.length)];
-    [shuffled[emptyIndex], shuffled[selected]] = [shuffled[selected], shuffled[emptyIndex]];
-    emptyIndex = selected;
-  }
-
   // Never start on an already-solved board.
-  if (shuffled.every((value, index) => value === index)) {
+  if (isSolved(shuffled)) {
     return shuffleBoard();
   }
   return shuffled;
@@ -167,14 +150,14 @@ function shuffleBoard() {
 /* ------------------------------------------------------------------ */
 /*  Tile image helpers                                                */
 /* ------------------------------------------------------------------ */
-function styleImageTile(tile, tileValue) {
-  const pieceRow = Math.floor(tileValue / COLS);
-  const pieceCol = tileValue % COLS;
+function styleImageTile(tile, piece) {
+  const pieceRow = Math.floor(piece / COLS);
+  const pieceCol = piece % COLS;
   tile.style.backgroundImage = `url("${IMAGE}")`;
   tile.style.backgroundSize = `${COLS * 100}% ${ROWS * 100}%`;
   tile.style.backgroundPosition = `${(pieceCol / (COLS - 1)) * 100}% ${(pieceRow / (ROWS - 1)) * 100}%`;
   tile.style.backgroundRepeat = "no-repeat";
-  tile.setAttribute("aria-label", `Move image piece ${tileValue + 1}`);
+  tile.setAttribute("aria-label", `Move image piece ${piece + 1}`);
 }
 
 function styleEmptyTile(tile) {
@@ -190,49 +173,32 @@ function styleEmptyTile(tile) {
 /* ------------------------------------------------------------------ */
 function renderBoard() {
   blockContainer.innerHTML = "";
+  const solved = isSolved();
 
-  for (let i = 0; i < GRID; i++) {
+  for (let i = 0; i < TOTAL; i++) {
     const tileValue = tiles[i];
-    const isEmpty = tileValue === EMPTY;
+    // When solved the empty space shows its missing piece so the full
+    // photograph appears; otherwise the empty space stays burgundy.
+    const piece = solved ? i : tileValue;
+    const isEmptySlot = !solved && tileValue === EMPTY;
     const tile = document.createElement("button");
     tile.type = "button";
-    tile.className = `puzzle-tile${isEmpty ? " puzzle-empty" : ""}`;
+    tile.className = `puzzle-tile${isEmptySlot ? " puzzle-empty" : ""}`;
     tile.dataset.position = i;
-    tile.tabIndex = isEmpty ? -1 : 0;
-    if (isEmpty) {
+    tile.tabIndex = isEmptySlot ? -1 : 0;
+    if (isEmptySlot) {
       styleEmptyTile(tile);
     } else {
       tile.disabled = false;
-      styleImageTile(tile, tileValue);
+      styleImageTile(tile, piece);
     }
     blockContainer.appendChild(tile);
-  }
-
-  // The 13th position: the empty movement slot at the side of the board.
-  const sideValue = tiles[EMPTY];
-  const sideIsEmpty = sideValue === EMPTY;
-  emptySlot.className = `puzzle-tile${sideIsEmpty ? " puzzle-empty" : ""}`;
-  emptySlot.dataset.position = EMPTY;
-  emptySlot.tabIndex = -1;
-  if (sideIsEmpty) {
-    emptySlot.setAttribute("aria-hidden", "true");
-    styleEmptyTile(emptySlot);
-    emptySlot.setAttribute("aria-label", "Empty movement space");
-  } else {
-    emptySlot.disabled = false;
-    emptySlot.removeAttribute("aria-hidden");
-    emptySlot.setAttribute("aria-label", `Move image piece ${sideValue + 1}`);
-    styleImageTile(emptySlot, sideValue);
   }
 }
 
 /* ------------------------------------------------------------------ */
 /*  Move logic                                                        */
 /* ------------------------------------------------------------------ */
-function slotElement(position) {
-  return position === EMPTY ? emptySlot : blockContainer.querySelector(`[data-position="${position}"]`);
-}
-
 function moveTile(position) {
   if (completed || animating) return;
 
@@ -244,8 +210,8 @@ function moveTile(position) {
 
   if (!startedAt) startTimer();
 
-  const movingTile = slotElement(position);
-  const emptyTile = slotElement(emptyIndex);
+  const movingTile = blockContainer.querySelector(`[data-position="${position}"]`);
+  const emptyTile = blockContainer.querySelector(`[data-position="${emptyIndex}"]`);
   if (!movingTile || !emptyTile) return;
 
   const boardRect = board.getBoundingClientRect();
@@ -286,8 +252,6 @@ function finishGame() {
   completed = true;
   stopTimer();
 
-  board.classList.add("is-solved"); // hides the side slot — complete photograph shows
-
   if (completePanel) {
     completePanel.hidden = false;
     completePanel.classList.add("is-visible");
@@ -311,7 +275,6 @@ function resetGame() {
   moves = 0;
   startedAt = null;
   completed = false;
-  board.classList.remove("is-solved");
 
   if (completePanel) {
     completePanel.hidden = true;
@@ -343,23 +306,16 @@ function handleBoardKeydown(event) {
   if (!dir) return;
 
   const emptyIndex = getEmptyIndex();
-  let candidate;
+  const er = positionRC(emptyIndex);
+  const targetRow = er.row + dir.dr;
+  const targetCol = er.col + dir.dc;
 
-  if (emptyIndex === EMPTY) {
-    // The side slot neighbours the right-edge tiles of rows 1 and 2.
-    if (event.key === "ArrowUp" || event.key === "ArrowLeft") candidate = 5;
-    else if (event.key === "ArrowDown") candidate = 8;
-  } else if (emptyIndex === 5 || emptyIndex === 8) {
-    if (event.key === "ArrowRight") candidate = EMPTY;
-  } else {
-    const er = positionRC(emptyIndex);
-    const targetRow = er.row + dir.dr;
-    const targetCol = er.col + dir.dc;
-    candidate = ADJ[emptyIndex].find((n) => {
-      const nr = positionRC(n);
-      return nr.row === targetRow && nr.col === targetCol;
-    });
-  }
+  if (targetRow < 0 || targetRow >= ROWS || targetCol < 0 || targetCol >= COLS) return;
+
+  const candidate = ADJ[emptyIndex].find((n) => {
+    const nr = positionRC(n);
+    return nr.row === targetRow && nr.col === targetCol;
+  });
 
   if (candidate === undefined) return;
 
